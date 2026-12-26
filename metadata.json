@@ -1,0 +1,6 @@
+{
+  "name": "Havo — Ob-havo ilovasi",
+  "description": "Faqat HTML, CSS va JavaScript yordamida yaratilgan zamonaviy va ko'p funksiyali ob-havo sayti.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,4899 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Havo — Zamonaviy Ob-havo Sayti</title>
+    <meta
+      name="description"
+      content="O'zbekiston va dunyo shaharlari uchun jonli ob-havo, soatlik grafik, 7 kunlik prognoz, havo sifati (AQI), quyosh yoyi va shamol kompasi."
+    />
+    <meta property="og:title" content="Havo — Zamonaviy Ob-havo Sayti" />
+    <meta
+      property="og:description"
+      content="Faqat HTML, CSS va JavaScript yordamida yaratilgan zamonaviy va ko'p funksiyali ob-havo sayti."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* ==========================================================================
+   Havo — Pure CSS3 Weather Design System
+   Light & Dark Dual Theme · Dynamic Weather Hero · Zero-Pill Discipline
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Palette (60-30-10 discipline) */
+  --bg-canvas: #f2f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --bg-control: #e8eef5;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  /* Accent */
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --solar: #d97706;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-dropdown: 0 16px 40px -12px rgba(15, 23, 42, 0.18);
+
+  /* Radii & Spacing */
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Header */
+  --header-bg: rgba(242, 245, 249, 0.86);
+}
+
+html[data-theme='dark'] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #11192c;
+  --bg-surface-alt: #162036;
+  --bg-control: #1c2842;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --solar: #fbbf24;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
+  --shadow-dropdown: 0 18px 44px -10px rgba(0, 0, 0, 0.65);
+  --header-bg: rgba(11, 17, 32, 0.85);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: 84px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Header (Strict 3-Zone Single Row)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  transition: color 160ms var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.header-action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-primary-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+
+.btn-primary-header:hover {
+  opacity: 0.9;
+}
+
+.btn-primary-header:active {
+  transform: scale(0.98);
+}
+
+.btn-primary-header:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   Main Layout & Toolbar
+   ========================================================================== */
+.page-main {
+  padding-top: 24px;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.workspace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 340px;
+  max-width: 480px;
+}
+
+.search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+#city-search {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 42px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+#city-search::placeholder {
+  color: var(--text-muted);
+}
+
+#city-search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Hide native search cancel button */
+#city-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.search-clear-btn:hover {
+  background: var(--bg-control);
+  color: var(--text-primary);
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  overflow: hidden;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color 120ms var(--ease-out);
+}
+
+.search-item:last-child {
+  border-bottom: 0;
+}
+
+.search-item:hover,
+.search-item.highlighted {
+  background: var(--accent-soft);
+}
+
+.search-item-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.search-item-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.search-item-coords {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 18px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-hairline);
+  gap: 2px;
+}
+
+.seg-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.icon-btn.spinning svg {
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+html[data-theme='light'] .theme-btn .icon-sun {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-btn .icon-moon {
+  display: none;
+}
+
+/* Status Banner */
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.status-banner[hidden] {
+  display: none;
+}
+
+.banner-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.banner-close:hover {
+  background: var(--bg-control);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Hero Weather Card (Dynamic Sky Theme)
+   ========================================================================== */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  color: #ffffff;
+  min-height: 310px;
+  background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #38bdf8 100%);
+  box-shadow: 0 20px 50px -24px rgba(12, 74, 110, 0.45);
+  transition: background 450ms var(--ease-out);
+}
+
+.hero-card[data-weather-theme='clear'] {
+  background: linear-gradient(135deg, #0b4f7d 0%, #0284c7 52%, #0ea5e9 100%);
+}
+
+.hero-card[data-weather-theme='night'] {
+  background: linear-gradient(135deg, #090f24 0%, #162244 55%, #243b6b 100%);
+}
+
+.hero-card[data-weather-theme='cloudy'] {
+  background: linear-gradient(135deg, #334155 0%, #475569 58%, #64748b 100%);
+}
+
+.hero-card[data-weather-theme='fog'] {
+  background: linear-gradient(135deg, #3b4654 0%, #526071 58%, #6b7a8c 100%);
+}
+
+.hero-card[data-weather-theme='rain'] {
+  background: linear-gradient(135deg, #162b40 0%, #1e4160 55%, #2d6289 100%);
+}
+
+.hero-card[data-weather-theme='snow'] {
+  background: linear-gradient(135deg, #3b4e68 0%, #526e91 55%, #7191b5 100%);
+}
+
+.hero-card[data-weather-theme='storm'] {
+  background: linear-gradient(135deg, #111827 0%, #1f2d45 55%, #334155 100%);
+}
+
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.14) 50%, rgba(15, 23, 42, 0.36) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 310px;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.city-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.city-meta {
+  margin-top: 6px;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.btn-hero-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.btn-hero-save:hover {
+  background: rgba(15, 23, 42, 0.38);
+}
+
+.btn-hero-save.saved {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #ffffff;
+}
+
+.btn-hero-save.saved svg {
+  fill: #0f172a;
+}
+
+.hero-main-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-temp-block {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-weather-icon {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hero-weather-icon svg {
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.25));
+}
+
+.hero-temp-readout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-temp {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 6.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.hero-condition {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-feels {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  gap: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.quick-stat dt {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.quick-stat dd {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-source-note {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.quick-city-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.quick-city-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.quick-city-btn:hover,
+.quick-city-btn.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ==========================================================================
+   Cards & Section Headers
+   ========================================================================== */
+.card-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.btn-outline {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.btn-outline:hover {
+  background: var(--bg-control);
+}
+
+/* ==========================================================================
+   Hourly Chart & Strip
+   ========================================================================== */
+.chart-stage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin-bottom: 18px;
+}
+
+.hourly-chart-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.35);
+  transform: translate(-50%, -115%);
+}
+
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.hourly-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(82px, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 14px;
+  padding-bottom: 6px;
+  border-top: 1px solid var(--border-hairline);
+  scrollbar-width: thin;
+}
+
+.hour-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.hour-item:hover {
+  background: var(--bg-surface-alt);
+}
+
+.hour-item.is-now {
+  background: var(--accent-soft);
+}
+
+.hour-time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hour-item.is-now .hour-time {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hour-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.hour-temp {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.hour-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Two-Column Split: 7-Day Forecast & Tips
+   ========================================================================== */
+.content-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.daily-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-row-wrap {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.daily-row-wrap:last-child {
+  border-bottom: 0;
+}
+
+.daily-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 112px 46px 54px minmax(80px, 1fr) 92px 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms var(--ease-out);
+}
+
+.daily-row:hover {
+  background: var(--bg-surface-alt);
+}
+
+.daily-day-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.daily-date {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.daily-icon svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.daily-precip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.daily-precip.is-dry {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.temp-bar-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-control);
+  overflow: hidden;
+}
+
+.temp-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 65%, #ea580c 100%);
+}
+
+.daily-temps {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.daily-min {
+  color: var(--text-muted);
+}
+
+.daily-max {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.daily-chevron {
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.daily-row[aria-expanded='true'] .daily-chevron {
+  transform: rotate(180deg);
+}
+
+.daily-detail {
+  padding: 0 12px 16px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.daily-detail[hidden] {
+  display: none;
+}
+
+.daily-detail-item {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.daily-detail-item dt {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.daily-detail-item dd {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Contextual Tips */
+.tips-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tip-item:first-child {
+  padding-top: 4px;
+}
+
+.tip-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tip-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tip-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tip-detail {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Atmosphere Grid: AQI, Sun Arc, Wind Compass
+   ========================================================================== */
+.atmosphere-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.atmosphere-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-head-inline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric-status-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.aqi-summary {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.big-metric {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.metric-helper {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.aqi-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aqi-scale-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a 0%, #eab308 35%, #ea580c 68%, #dc2626 100%);
+}
+
+.aqi-scale-marker {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 3px solid var(--text-primary);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  transition: left 350ms var(--ease-out);
+}
+
+.aqi-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pollutant-grid,
+.sun-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pollutant-grid dt,
+.sun-details-grid dt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pollutant-grid dd,
+.sun-details-grid dd {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sun-arc-wrap,
+.compass-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+}
+
+.sun-arc-svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+}
+
+.wind-compass-svg {
+  width: 168px;
+  height: 168px;
+}
+
+/* ==========================================================================
+   Saved Cities Grid
+   ========================================================================== */
+.saved-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.saved-city-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-alt);
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.saved-city-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.saved-city-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.saved-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saved-select-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+}
+
+.saved-city-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.saved-city-country {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.saved-remove-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.saved-remove-btn:hover {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+.saved-card-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.saved-temp {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.saved-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.saved-card-foot {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.saved-empty {
+  grid-column: 1 / -1;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn-hero-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.btn-hero-ghost:hover {
+  background: rgba(15, 23, 42, 0.34);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn-hero-ghost.is-speaking {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* Alerts Strip */
+.alerts-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.alert-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alert-card.severity-high {
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.alert-card.severity-moderate {
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(217, 119, 6, 0.06);
+}
+
+.alert-card.severity-info {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.06);
+}
+
+.alert-label {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.alert-card.severity-high .alert-label {
+  color: #dc2626;
+}
+
+.alert-card.severity-moderate .alert-label {
+  color: #b45309;
+}
+
+html[data-theme='dark'] .alert-card.severity-moderate .alert-label {
+  color: #fbbf24;
+}
+
+.alert-card.severity-info .alert-label {
+  color: var(--accent);
+}
+
+.alert-text {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Activity Planner */
+.activity-tabs {
+  flex-wrap: wrap;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.activity-window-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-hairline);
+}
+
+.activity-window-card.is-best {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.activity-time {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.activity-score {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.activity-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-control);
+  overflow: hidden;
+}
+
+.activity-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.activity-metrics {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.activity-note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Uzbekistan Interactive Weather Map */
+.uz-map-stage {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.uz-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--text-primary);
+}
+
+.uz-map-outline {
+  fill: var(--bg-control);
+  stroke: var(--border-strong);
+  stroke-width: 1.8;
+}
+
+.map-node {
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-out);
+}
+
+.map-node:hover {
+  opacity: 0.92;
+}
+
+.map-node:focus-visible {
+  outline: none;
+}
+
+.map-node:focus-visible circle {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.uz-map-legend {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Saved Cities Toolbar & Table */
+.saved-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.compare-table th.num,
+.compare-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table tbody tr:hover {
+  background: var(--bg-surface-alt);
+}
+
+.compare-table tbody tr.is-active {
+  background: var(--accent-soft);
+}
+
+.sort-th-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sort-th-btn:hover,
+.sort-th-btn.is-sorted {
+  color: var(--accent);
+}
+
+.table-city-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.table-city-btn:hover {
+  color: var(--accent);
+}
+
+.table-remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.table-remove-btn:hover {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+/* Search History Sub-header */
+.search-section-label {
+  padding: 8px 16px 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface-alt);
+}
+
+/* Responsive additions */
+@media (max-width: 980px) {
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .btn-label-desktop {
+    display: none;
+  }
+
+  .btn-hero-ghost {
+    padding: 0 10px;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding: 24px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-brand-line {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.footer-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .content-split {
+    grid-template-columns: 1fr;
+  }
+
+  .atmosphere-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .main-nav {
+    display: none;
+  }
+
+  .header-inner {
+    height: 58px;
+    gap: 16px;
+  }
+
+  .hero-content {
+    padding: 22px 20px;
+  }
+
+  .hero-quick-stats {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    width: 100%;
+  }
+
+  .atmosphere-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-row {
+    grid-template-columns: 88px 38px 42px minmax(52px, 1fr) 76px 20px;
+    gap: 8px;
+    padding: 12px 4px;
+  }
+
+  .daily-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .card-section {
+    padding: 18px;
+  }
+
+  .search-wrap {
+    max-width: 100%;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .hero-temp-block {
+    gap: 12px;
+  }
+
+  .hero-weather-icon,
+  .hero-weather-icon svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .hero-temp {
+    font-size: 3.3rem;
+  }
+
+  .daily-row {
+    grid-template-columns: 78px 34px 36px 1fr 70px 18px;
+    gap: 6px;
+  }
+
+  .daily-temps {
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+
+  .chart-tabs .seg-btn {
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#asosiy-mazmun">Asosiy mazmunga o'tish</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#bugun" class="brand" aria-label="Havo bosh sahifasi">Havo</a>
+
+        <nav class="main-nav" aria-label="Asosiy bo'limlar">
+          <a href="#bugun" class="nav-link active" data-section="bugun">Bugun</a>
+          <a href="#soatlik" class="nav-link" data-section="soatlik">Soatlik</a>
+          <a href="#haftalik" class="nav-link" data-section="haftalik">7 Kun</a>
+          <a href="#xarita" class="nav-link" data-section="xarita">Xarita</a>
+          <a href="#shaharlar" class="nav-link" data-section="shaharlar">Shaharlar</a>
+        </nav>
+
+        <div class="header-action">
+          <button
+            type="button"
+            id="geo-btn"
+            class="btn-primary-header"
+            aria-label="Mening joylashuvim bo'yicha ob-havoni aniqlash"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            </svg>
+            <span>Joylashuvim</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="asosiy-mazmun" class="container page-main">
+      <!-- Toolbar: Search + Unit controls + Theme -->
+      <section class="workspace-toolbar" aria-label="Qidiruv va sozlamalar">
+        <div class="search-wrap" role="search">
+          <label for="city-search" class="sr-only">Shahar qidirish</label>
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="city-search"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Shahar nomini yozing (masalan: Samarqand, London...)"
+              aria-autocomplete="list"
+              aria-controls="search-results"
+              aria-expanded="false"
+            />
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear-btn"
+              aria-label="Qidiruvni tozalash"
+              hidden
+            >
+              ×
+            </button>
+          </div>
+          <ul
+            id="search-results"
+            class="search-dropdown"
+            role="listbox"
+            aria-label="Shahar qidiruv natijalari"
+            hidden
+          ></ul>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="segmented-control" role="group" aria-label="Harorat birligi">
+            <button type="button" class="seg-btn active" data-temp-unit="c" aria-pressed="true">°C</button>
+            <button type="button" class="seg-btn" data-temp-unit="f" aria-pressed="false">°F</button>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Shamol birligi">
+            <button type="button" class="seg-btn active" data-wind-unit="kmh" aria-pressed="true">km/h</button>
+            <button type="button" class="seg-btn" data-wind-unit="ms" aria-pressed="false">m/s</button>
+            <button type="button" class="seg-btn" data-wind-unit="mph" aria-pressed="false">mph</button>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Bosim birligi">
+            <button type="button" class="seg-btn active" data-pressure-unit="hpa" aria-pressed="true">hPa</button>
+            <button type="button" class="seg-btn" data-pressure-unit="mmhg" aria-pressed="false">mmHg</button>
+          </div>
+
+          <button
+            type="button"
+            id="refresh-btn"
+            class="icon-btn"
+            aria-label="Ma'lumotlarni yangilash"
+            title="Yangilash"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn theme-btn"
+            aria-label="Tungi rejimga o'tish"
+            title="Kun / Tun rejimi"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Feedback notice banner (geolocation errors, offline mode, etc.) -->
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+        <span id="status-banner-text"></span>
+        <button type="button" id="status-banner-close" class="banner-close" aria-label="Xabarni yopish">×</button>
+      </div>
+
+      <!-- Smart Weather Alerts Strip (shown dynamically when real thresholds trigger) -->
+      <div id="alerts-strip" class="alerts-strip" aria-label="Ob-havo ogohlantirishlari" hidden></div>
+
+      <!-- Hero Section: Current Weather -->
+      <section id="bugun" class="hero-section" aria-label="Joriy ob-havo">
+        <div id="hero-card" class="hero-card theme-clear" data-weather-theme="clear">
+          <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <div class="hero-location">
+                <h1 id="city-name" class="city-title">Toshkent</h1>
+                <p id="city-meta" class="city-meta">O'zbekiston · Mahalliy vaqt yuklanmoqda</p>
+              </div>
+              <div class="hero-actions">
+                <button type="button" id="speak-btn" class="btn-hero-ghost" aria-label="Ob-havoni ovozli o‘qib berish" title="Ovozli o‘qib berish">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span class="btn-label-desktop">O‘qish</span>
+                </button>
+                <button type="button" id="copy-btn" class="btn-hero-ghost" aria-label="Ob-havo hisobotini nusxalash" title="Hisobotni nusxalash">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-btn-label" class="btn-label-desktop">Nusxalash</span>
+                </button>
+                <button type="button" id="export-btn" class="btn-hero-ghost" aria-label="Ob-havo ma’lumotlarini JSON sifatida yuklab olish" title="JSON yuklab olish">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" x2="12" y1="15" y2="3"></line>
+                  </svg>
+                  <span class="btn-label-desktop">Yuklab olish</span>
+                </button>
+                <button
+                  type="button"
+                  id="save-city-btn"
+                  class="btn-hero-save"
+                  aria-pressed="false"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                  </svg>
+                  <span id="save-city-label">Saqlash</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-main-row">
+              <div class="hero-temp-block">
+                <div id="current-icon" class="hero-weather-icon" aria-hidden="true"></div>
+                <div class="hero-temp-readout">
+                  <span id="current-temp" class="hero-temp tabular-nums">--°</span>
+                  <div class="hero-condition-wrap">
+                    <p id="current-condition" class="hero-condition">Yuklanmoqda...</p>
+                    <p id="current-feels" class="hero-feels tabular-nums">His qilinishi --° · Yuqori --° · Past --°</p>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="hero-quick-stats">
+                <div class="quick-stat">
+                  <dt>Namlik</dt>
+                  <dd id="stat-humidity" class="tabular-nums">--%</dd>
+                </div>
+                <div class="quick-stat">
+                  <dt>Shamol</dt>
+                  <dd id="stat-wind" class="tabular-nums">--</dd>
+                </div>
+                <div class="quick-stat">
+                  <dt>Yog'ingarchilik</dt>
+                  <dd id="stat-precip" class="tabular-nums">-- mm</dd>
+                </div>
+                <div class="quick-stat">
+                  <dt>Bosim</dt>
+                  <dd id="stat-pressure" class="tabular-nums">--</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-footer-row">
+              <p id="data-source-note" class="hero-source-note">So'nggi yangilanish kutilmoqda</p>
+              <div class="quick-city-bar" id="quick-city-bar" aria-label="Tezkor shaharlar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast & Interactive Canvas Chart -->
+      <section id="soatlik" class="card-section" aria-labelledby="hourly-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="hourly-heading" class="section-title">24 soatlik prognoz</h2>
+            <p class="section-subtitle">Grafik ustiga olib boring yoki bosing — aniq soatlik ko'rsatkichlar ko'rinadi.</p>
+          </div>
+
+          <div class="segmented-control chart-tabs" role="tablist" aria-label="Grafik ko'rsatkichi">
+            <button type="button" role="tab" class="seg-btn active" data-chart-metric="temp" aria-selected="true">Harorat</button>
+            <button type="button" role="tab" class="seg-btn" data-chart-metric="precip" aria-selected="false">Yomg'ir</button>
+            <button type="button" role="tab" class="seg-btn" data-chart-metric="wind" aria-selected="false">Shamol</button>
+            <button type="button" role="tab" class="seg-btn" data-chart-metric="uv" aria-selected="false">UV indeks</button>
+          </div>
+        </div>
+
+        <div class="chart-stage">
+          <canvas id="hourly-chart" class="hourly-chart-canvas" data-testid="hourly-chart" aria-label="24 soatlik ob-havo grafigi"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div id="hourly-strip" class="hourly-strip" aria-label="Soatlik ko'rsatkichlar ro'yxati"></div>
+      </section>
+
+      <!-- Two-column layout: 7-Day Forecast + Contextual Advice -->
+      <div class="content-split">
+        <section id="haftalik" class="card-section" aria-labelledby="daily-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="daily-heading" class="section-title">7 kunlik prognoz</h2>
+              <p class="section-subtitle">Batafsil ma'lumot uchun istalgan kun ustiga bosing.</p>
+            </div>
+          </div>
+          <div id="daily-list" class="daily-list"></div>
+        </section>
+
+        <section class="card-section" aria-labelledby="tips-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="tips-heading" class="section-title">Bugungi tavsiyalar</h2>
+              <p class="section-subtitle">Joriy ob-havoga mos amaliy maslahatlar.</p>
+            </div>
+          </div>
+          <div id="tips-list" class="tips-list"></div>
+        </section>
+      </div>
+
+      <!-- Atmosphere Metrics: AQI, Sun Arc, Wind Compass, Extra Telemetry -->
+      <section id="atmosfera" class="atmosphere-grid" aria-label="Atmosfera va astronomiya ko'rsatkichlari">
+        <!-- Air Quality Card -->
+        <article class="card-section atmosphere-card">
+          <div class="card-head-inline">
+            <h2 class="section-title">Havo sifati (AQI)</h2>
+            <span id="aqi-label-text" class="metric-status-text">--</span>
+          </div>
+          <div class="aqi-summary">
+            <span id="aqi-value" class="big-metric tabular-nums">--</span>
+            <p id="aqi-desc" class="metric-helper">Havo sifati ko'rsatkichlari yuklanmoqda.</p>
+          </div>
+          <div class="aqi-scale" aria-hidden="true">
+            <div class="aqi-scale-track">
+              <div id="aqi-marker" class="aqi-scale-marker" style="left: 10%;"></div>
+            </div>
+            <div class="aqi-scale-labels">
+              <span>0</span>
+              <span>50</span>
+              <span>100</span>
+              <span>150</span>
+              <span>200+</span>
+            </div>
+          </div>
+          <dl class="pollutant-grid">
+            <div>
+              <dt>PM2.5</dt>
+              <dd id="aqi-pm25" class="tabular-nums">--</dd>
+            </div>
+            <div>
+              <dt>PM10</dt>
+              <dd id="aqi-pm10" class="tabular-nums">--</dd>
+            </div>
+            <div>
+              <dt>O₃ (Ozon)</dt>
+              <dd id="aqi-o3" class="tabular-nums">--</dd>
+            </div>
+            <div>
+              <dt>NO₂</dt>
+              <dd id="aqi-no2" class="tabular-nums">--</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Sun & Moon Arc Card -->
+        <article class="card-section atmosphere-card">
+          <div class="card-head-inline">
+            <h2 class="section-title">Quyosh va oy</h2>
+            <span id="day-length" class="metric-status-text tabular-nums">--</span>
+          </div>
+          <div class="sun-arc-wrap">
+            <svg id="sun-arc-svg" viewBox="0 0 320 150" class="sun-arc-svg" role="img" aria-label="Quyosh chiqishi va botishi yoyi"></svg>
+          </div>
+          <dl class="sun-details-grid">
+            <div>
+              <dt>Quyosh chiqishi</dt>
+              <dd id="sunrise-time" class="tabular-nums">--:--</dd>
+            </div>
+            <div>
+              <dt>Quyosh botishi</dt>
+              <dd id="sunset-time" class="tabular-nums">--:--</dd>
+            </div>
+            <div>
+              <dt>Oy fazasi</dt>
+              <dd id="moon-phase">--</dd>
+            </div>
+            <div>
+              <dt>UV cho'qqisi</dt>
+              <dd id="uv-max-value" class="tabular-nums">--</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Wind Compass Card -->
+        <article class="card-section atmosphere-card">
+          <div class="card-head-inline">
+            <h2 class="section-title">Shamol kompasi</h2>
+            <span id="wind-dir-label" class="metric-status-text">--</span>
+          </div>
+          <div class="compass-wrap">
+            <svg id="wind-compass-svg" viewBox="0 0 200 200" class="wind-compass-svg" role="img" aria-label="Shamol yo'nalishi kompasi"></svg>
+          </div>
+          <dl class="sun-details-grid">
+            <div>
+              <dt>Tezlik</dt>
+              <dd id="compass-wind-speed" class="tabular-nums">--</dd>
+            </div>
+            <div>
+              <dt>Kuchli esish</dt>
+              <dd id="compass-wind-gust" class="tabular-nums">--</dd>
+            </div>
+            <div>
+              <dt>Shudring nuqtasi</dt>
+              <dd id="dew-point" class="tabular-nums">--°</dd>
+            </div>
+            <div>
+              <dt>Ko'rinish</dt>
+              <dd id="visibility-val" class="tabular-nums">-- km</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <!-- Activity Planner: Best Time Windows -->
+      <section id="reja" class="card-section" aria-labelledby="planner-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="planner-heading" class="section-title">Faoliyat bo‘yicha eng qulay soatlar</h2>
+            <p class="section-subtitle">Keyingi 24 soat ichidagi eng mos 3 ta vaqt oralig‘ini avtomatik aniqlaydi.</p>
+          </div>
+          <div id="activity-tabs" class="segmented-control activity-tabs" role="tablist" aria-label="Faoliyat turi"></div>
+        </div>
+        <div id="activity-results" class="activity-grid"></div>
+      </section>
+
+      <!-- Interactive Uzbekistan Weather Map -->
+      <section id="xarita" class="card-section" aria-labelledby="map-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="map-heading" class="section-title">O‘zbekiston ob-havo xaritasi</h2>
+            <p class="section-subtitle">Istalgan shahar ustiga bosib uning jonli prognoziga o‘ting.</p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="Xarita qatlami">
+            <button type="button" role="tab" class="seg-btn active" data-map-layer="temp" aria-selected="true">Harorat</button>
+            <button type="button" role="tab" class="seg-btn" data-map-layer="wind" aria-selected="false">Shamol</button>
+            <button type="button" role="tab" class="seg-btn" data-map-layer="precip" aria-selected="false">Yomg‘ir</button>
+            <button type="button" role="tab" class="seg-btn" data-map-layer="aqi" aria-selected="false">AQI</button>
+          </div>
+        </div>
+        <div class="uz-map-stage">
+          <svg id="uz-map-svg" viewBox="0 0 780 390" class="uz-map-svg" role="img" aria-label="O‘zbekiston shaharlari ob-havo xaritasi"></svg>
+        </div>
+        <div id="uz-map-legend" class="uz-map-legend"></div>
+      </section>
+
+      <!-- Saved & Compared Cities -->
+      <section id="shaharlar" class="card-section" aria-labelledby="saved-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="saved-heading" class="section-title">Saqlangan shaharlar va taqqoslash</h2>
+            <p class="section-subtitle">Shahar ustiga bosib uning to'liq prognozini oching yoki jadvalda solishtiring.</p>
+          </div>
+          <div class="saved-toolbar">
+            <div class="segmented-control" role="group" aria-label="Ko‘rinish rejimi">
+              <button type="button" class="seg-btn active" data-saved-view="cards" aria-pressed="true">Kartalar</button>
+              <button type="button" class="seg-btn" data-saved-view="table" aria-pressed="false">Jadval</button>
+            </div>
+            <button type="button" id="compare-sort-btn" class="btn-outline">
+              Harorat bo‘yicha saralash
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-cities-grid" class="saved-cities-grid"></div>
+
+        <div id="saved-cities-table-wrap" class="table-wrap" hidden>
+          <table class="compare-table" aria-label="Shaharlar taqqoslash jadvali">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-th-btn" data-sort-col="name">Shahar</button></th>
+                <th class="num"><button type="button" class="sort-th-btn" data-sort-col="temp">Harorat</button></th>
+                <th>Holat</th>
+                <th class="num"><button type="button" class="sort-th-btn" data-sort-col="humidity">Namlik</button></th>
+                <th class="num"><button type="button" class="sort-th-btn" data-sort-col="wind">Shamol</button></th>
+                <th class="num"><button type="button" class="sort-th-btn" data-sort-col="aqi">AQI</button></th>
+                <th class="num">Amal</th>
+              </tr>
+            </thead>
+            <tbody id="saved-cities-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand-line">Havo · Faqat HTML, CSS va JavaScript</p>
+        <p class="footer-note">Ob-havo ma'lumotlari Open-Meteo xizmati orqali olinadi; tarmoq bo'lmasa zaxira stansiya ma'lumotlari ko'rsatiladi.</p>
+      </div>
+    </footer>
+
+    <script>
+(() => {
+  // js/weather-api.js
+  var PRESET_CITIES = [
+    { id: "toshkent", name: "Toshkent", country: "O\u2018zbekiston", region: "Toshkent sh.", lat: 41.2995, lon: 69.2401, timezone: "Asia/Tashkent", baseTemp: 24, code: 1, humidity: 38, wind: 11, windDir: 65, pressure: 1016, aqi: 42 },
+    { id: "samarqand", name: "Samarqand", country: "O\u2018zbekiston", region: "Samarqand vil.", lat: 39.6542, lon: 66.9597, timezone: "Asia/Samarkand", baseTemp: 26, code: 0, humidity: 32, wind: 14, windDir: 40, pressure: 1015, aqi: 36 },
+    { id: "buxoro", name: "Buxoro", country: "O\u2018zbekiston", region: "Buxoro vil.", lat: 39.7747, lon: 64.4286, timezone: "Asia/Samarkand", baseTemp: 28, code: 0, humidity: 26, wind: 18, windDir: 30, pressure: 1013, aqi: 52 },
+    { id: "xiva", name: "Xiva", country: "O\u2018zbekiston", region: "Xorazm vil.", lat: 41.3775, lon: 60.3639, timezone: "Asia/Samarkand", baseTemp: 25, code: 1, humidity: 29, wind: 21, windDir: 330, pressure: 1014, aqi: 48 },
+    { id: "andijon", name: "Andijon", country: "O\u2018zbekiston", region: "Andijon vil.", lat: 40.7821, lon: 72.3442, timezone: "Asia/Tashkent", baseTemp: 22, code: 2, humidity: 48, wind: 9, windDir: 110, pressure: 1017, aqi: 44 },
+    { id: "namangan", name: "Namangan", country: "O\u2018zbekiston", region: "Namangan vil.", lat: 40.9983, lon: 71.6726, timezone: "Asia/Tashkent", baseTemp: 23, code: 1, humidity: 44, wind: 10, windDir: 95, pressure: 1016, aqi: 39 },
+    { id: "fargona", name: "Farg\u2018ona", country: "O\u2018zbekiston", region: "Farg\u2018ona vil.", lat: 40.3864, lon: 71.7864, timezone: "Asia/Tashkent", baseTemp: 21, code: 61, humidity: 64, wind: 13, windDir: 250, pressure: 1012, aqi: 31 },
+    { id: "nukus", name: "Nukus", country: "O\u2018zbekiston", region: "Qoraqalpog\u2018iston", lat: 42.4619, lon: 59.6166, timezone: "Asia/Samarkand", baseTemp: 19, code: 3, humidity: 42, wind: 24, windDir: 315, pressure: 1018, aqi: 63 },
+    { id: "qarshi", name: "Qarshi", country: "O\u2018zbekiston", region: "Qashqadaryo vil.", lat: 38.8606, lon: 65.7891, timezone: "Asia/Samarkand", baseTemp: 27, code: 0, humidity: 28, wind: 16, windDir: 15, pressure: 1014, aqi: 47 },
+    { id: "termiz", name: "Termiz", country: "O\u2018zbekiston", region: "Surxondaryo vil.", lat: 37.2242, lon: 67.2783, timezone: "Asia/Samarkand", baseTemp: 31, code: 0, humidity: 22, wind: 15, windDir: 205, pressure: 1011, aqi: 54 },
+    { id: "navoiy", name: "Navoiy", country: "O\u2018zbekiston", region: "Navoiy vil.", lat: 40.1039, lon: 65.3688, timezone: "Asia/Samarkand", baseTemp: 25, code: 1, humidity: 31, wind: 17, windDir: 350, pressure: 1015, aqi: 49 },
+    { id: "jizzax", name: "Jizzax", country: "O\u2018zbekiston", region: "Jizzax vil.", lat: 40.1158, lon: 67.8422, timezone: "Asia/Tashkent", baseTemp: 24, code: 2, humidity: 41, wind: 13, windDir: 80, pressure: 1016, aqi: 38 },
+    { id: "istanbul", name: "Istanbul", country: "Turkiya", region: "Marmara", lat: 41.0082, lon: 28.9784, timezone: "Europe/Istanbul", baseTemp: 17, code: 61, humidity: 72, wind: 22, windDir: 215, pressure: 1009, aqi: 58 },
+    { id: "dubay", name: "Dubay", country: "BAA", region: "Dubay", lat: 25.2048, lon: 55.2708, timezone: "Asia/Dubai", baseTemp: 33, code: 0, humidity: 45, wind: 16, windDir: 290, pressure: 1008, aqi: 78 },
+    { id: "london", name: "London", country: "Buyuk Britaniya", region: "Angliya", lat: 51.5074, lon: -0.1278, timezone: "Europe/London", baseTemp: 12, code: 63, humidity: 82, wind: 19, windDir: 245, pressure: 1006, aqi: 28 },
+    { id: "tokio", name: "Tokio", country: "Yaponiya", region: "Kanto", lat: 35.6762, lon: 139.6503, timezone: "Asia/Tokyo", baseTemp: 18, code: 2, humidity: 61, wind: 12, windDir: 145, pressure: 1019, aqi: 34 },
+    { id: "parij", name: "Parij", country: "Fransiya", region: "Ile-de-France", lat: 48.8566, lon: 2.3522, timezone: "Europe/Paris", baseTemp: 15, code: 3, humidity: 68, wind: 14, windDir: 260, pressure: 1013, aqi: 41 },
+    { id: "nyu-york", name: "Nyu-York", country: "AQSh", region: "Nyu-York", lat: 40.7128, lon: -74.006, timezone: "America/New_York", baseTemp: 14, code: 2, humidity: 58, wind: 18, windDir: 285, pressure: 1017, aqi: 35 },
+    { id: "moskva", name: "Moskva", country: "Rossiya", region: "Moskva", lat: 55.7558, lon: 37.6173, timezone: "Europe/Moscow", baseTemp: 2, code: 71, humidity: 78, wind: 17, windDir: 340, pressure: 1021, aqi: 46 },
+    { id: "seul", name: "Seul", country: "Janubiy Koreya", region: "Seul", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul", baseTemp: 16, code: 1, humidity: 52, wind: 11, windDir: 170, pressure: 1020, aqi: 66 }
+  ];
+  var DEFAULT_SAVED_IDS = ["toshkent", "samarqand", "buxoro", "london"];
+  async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function buildFallbackWeather(cityInput) {
+    const preset = PRESET_CITIES.find((c) => c.id === cityInput.id) || PRESET_CITIES.find((c) => c.name.toLowerCase() === String(cityInput.name || "").toLowerCase()) || PRESET_CITIES[0];
+    const city = {
+      id: cityInput.id || preset.id,
+      name: cityInput.name || preset.name,
+      country: cityInput.country || preset.country,
+      region: cityInput.region || preset.region || "",
+      lat: Number.isFinite(cityInput.lat) ? cityInput.lat : preset.lat,
+      lon: Number.isFinite(cityInput.lon) ? cityInput.lon : preset.lon,
+      timezone: cityInput.timezone || preset.timezone || "Asia/Tashkent"
+    };
+    const now = /* @__PURE__ */ new Date();
+    const currentHour = getHourInTimezone(now, city.timezone);
+    const seed = Math.abs(Math.round(city.lat * 100 + city.lon * 10));
+    const baseTemp = preset.baseTemp;
+    const isDay = currentHour >= 6 && currentHour < 19;
+    const hourly = [];
+    for (let i = 0; i < 24; i++) {
+      const hourDate = new Date(now.getTime() + i * 36e5);
+      const hr = getHourInTimezone(hourDate, city.timezone);
+      const dayStr = formatIsoDateInTz(hourDate, city.timezone);
+      const hh = String(hr).padStart(2, "0");
+      const curve = Math.sin((hr - 9) / 24 * Math.PI * 2);
+      const tempC = Math.round((baseTemp + curve * 5.2 + Math.sin(seed + i) * 0.6) * 10) / 10;
+      const isRainCode = preset.code >= 51 && preset.code <= 82;
+      const isSnowCode = preset.code >= 71 && preset.code <= 77;
+      const precipProb = isRainCode || isSnowCode ? Math.min(92, Math.max(25, Math.round(52 + Math.sin(i * 0.7 + seed) * 28))) : Math.max(0, Math.min(25, Math.round(8 + Math.sin(i * 0.5 + seed) * 10)));
+      const precipMm = precipProb > 45 ? Math.round(precipProb / 40 * 10) / 10 : 0;
+      const uv = hr >= 7 && hr <= 18 ? Math.max(0, Math.round(Math.sin((hr - 6) / 13 * Math.PI) * (preset.code === 0 ? 8.2 : preset.code <= 2 ? 5.6 : 2.8) * 10) / 10) : 0;
+      const windKmh = Math.max(3, Math.round(preset.wind + Math.sin(i * 0.6 + seed) * 5));
+      const hIsDay = hr >= 6 && hr < 19;
+      const code = precipProb > 60 ? preset.code : i % 5 === 0 && preset.code === 0 ? 1 : preset.code;
+      hourly.push({
+        time: `${dayStr}T${hh}:00`,
+        hourLabel: `${hh}:00`,
+        tempC,
+        feelsLikeC: Math.round((tempC - (windKmh > 18 ? 1.8 : 0.4)) * 10) / 10,
+        precipProb,
+        precipMm,
+        windKmh,
+        windDir: (preset.windDir + i * 4) % 360,
+        humidity: Math.min(96, Math.max(15, Math.round(preset.humidity - curve * 14))),
+        uv,
+        weatherCode: code,
+        isDay: hIsDay
+      });
+    }
+    const daily = [];
+    const codePattern = [preset.code, 1, 2, 0, preset.code >= 51 ? 61 : 2, 0, 1];
+    for (let d = 0; d < 7; d++) {
+      const dt = new Date(now.getTime() + d * 864e5);
+      const isoDate = formatIsoDateInTz(dt, city.timezone);
+      const delta = Math.round(Math.sin(d * 1.1 + seed) * 3);
+      const tempMaxC = Math.round(baseTemp + 4 + delta);
+      const tempMinC = Math.round(baseTemp - 7 + delta);
+      const dayCode = codePattern[d];
+      const precipProbMax = dayCode >= 51 ? 72 : dayCode === 3 ? 35 : dayCode === 2 ? 20 : 5;
+      daily.push({
+        date: isoDate,
+        weatherCode: dayCode,
+        tempMaxC,
+        tempMinC,
+        precipProbMax,
+        precipSumMm: precipProbMax >= 45 ? Math.round(precipProbMax / 18 * 10) / 10 : 0,
+        windMaxKmh: Math.round(preset.wind + 4 + d % 4 * 2),
+        windGustKmh: Math.round(preset.wind + 14 + d % 3 * 3),
+        uvMax: dayCode === 0 ? 8.1 : dayCode <= 2 ? 5.8 : 2.9,
+        sunrise: `${isoDate}T06:${String(12 + d % 5).padStart(2, "0")}`,
+        sunset: `${isoDate}T18:${String(48 - d % 5).padStart(2, "0")}`,
+        humidityMean: Math.min(92, Math.max(20, preset.humidity + (dayCode >= 51 ? 14 : -4)))
+      });
+    }
+    const nowTimeStr = `${formatIsoDateInTz(now, city.timezone)}T${String(currentHour).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    return {
+      city,
+      source: "fallback",
+      updatedAt: now.toISOString(),
+      current: {
+        time: nowTimeStr,
+        tempC: hourly[0].tempC,
+        feelsLikeC: hourly[0].feelsLikeC,
+        humidity: preset.humidity,
+        windKmh: preset.wind,
+        windGustKmh: preset.wind + 11,
+        windDir: preset.windDir,
+        pressureHpa: preset.pressure,
+        precipMm: hourly[0].precipMm,
+        visibilityKm: preset.code === 45 ? 2.5 : preset.code >= 61 ? 7.2 : 14,
+        weatherCode: preset.code,
+        isDay,
+        uv: hourly[0].uv
+      },
+      hourly,
+      daily,
+      airQuality: {
+        aqi: preset.aqi,
+        pm25: Math.round(preset.aqi * 0.42 * 10) / 10,
+        pm10: Math.round(preset.aqi * 0.78 * 10) / 10,
+        o3: Math.round(45 + seed % 30),
+        no2: Math.round(14 + seed % 18)
+      }
+    };
+  }
+  function getHourInTimezone(date, timezone) {
+    try {
+      const str = new Intl.DateTimeFormat("en-US", {
+        timeZone: timezone,
+        hour: "numeric",
+        hour12: false
+      }).format(date);
+      const num = Number(str);
+      return num === 24 ? 0 : num;
+    } catch {
+      return date.getHours();
+    }
+  }
+  function formatIsoDateInTz(date, timezone) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: timezone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(date);
+      const y = parts.find((p) => p.type === "year")?.value;
+      const m = parts.find((p) => p.type === "month")?.value;
+      const d = parts.find((p) => p.type === "day")?.value;
+      return `${y}-${m}-${d}`;
+    } catch {
+      return date.toISOString().slice(0, 10);
+    }
+  }
+  async function searchCities(query) {
+    const q = String(query || "").trim();
+    if (!q) return PRESET_CITIES.slice(0, 8);
+    const lower = q.toLowerCase();
+    const localMatches = PRESET_CITIES.filter(
+      (c) => c.name.toLowerCase().includes(lower) || c.country.toLowerCase().includes(lower) || c.region && c.region.toLowerCase().includes(lower)
+    ).map((c) => ({
+      id: c.id,
+      name: c.name,
+      country: c.country,
+      region: c.region,
+      lat: c.lat,
+      lon: c.lon,
+      timezone: c.timezone
+    }));
+    try {
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=7&language=en&format=json`;
+      const data = await fetchJsonWithTimeout(url, 3800);
+      const remote = (data.results || []).map((r) => ({
+        id: `${r.id || `${r.latitude.toFixed(2)}-${r.longitude.toFixed(2)}`}`,
+        name: r.name,
+        country: r.country || "",
+        region: r.admin1 || "",
+        lat: r.latitude,
+        lon: r.longitude,
+        timezone: r.timezone || "UTC"
+      }));
+      const seen = /* @__PURE__ */ new Set();
+      const merged = [];
+      for (const item of [...localMatches, ...remote]) {
+        const key = `${item.name.toLowerCase()}|${item.country.toLowerCase()}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(item);
+        }
+      }
+      return merged.slice(0, 8);
+    } catch {
+      return localMatches.slice(0, 8);
+    }
+  }
+  async function fetchCityWeather(city) {
+    const lat = Number(city.lat);
+    const lon = Number(city.lon);
+    const tz = city.timezone || "auto";
+    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,uv_index,is_day,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&timezone=${encodeURIComponent(tz)}&forecast_days=7`;
+    const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,ozone,nitrogen_dioxide&timezone=${encodeURIComponent(tz)}`;
+    try {
+      const [forecastData, airData] = await Promise.all([
+        fetchJsonWithTimeout(forecastUrl, 5e3),
+        fetchJsonWithTimeout(airUrl, 4500).catch(() => null)
+      ]);
+      const resolvedTz = forecastData.timezone || city.timezone || "Asia/Tashkent";
+      const cur = forecastData.current;
+      const h = forecastData.hourly;
+      const d = forecastData.daily;
+      const curHourPrefix = String(cur.time || "").slice(0, 13);
+      let startIdx = h.time.findIndex((t) => String(t).slice(0, 13) === curHourPrefix);
+      if (startIdx < 0) startIdx = 0;
+      const hourly = [];
+      for (let i = startIdx; i < Math.min(startIdx + 24, h.time.length); i++) {
+        hourly.push({
+          time: h.time[i],
+          hourLabel: String(h.time[i]).slice(11, 16),
+          tempC: h.temperature_2m[i],
+          feelsLikeC: h.apparent_temperature?.[i] ?? h.temperature_2m[i],
+          precipProb: h.precipitation_probability?.[i] ?? 0,
+          precipMm: h.precipitation?.[i] ?? 0,
+          windKmh: h.wind_speed_10m?.[i] ?? 0,
+          windDir: h.wind_direction_10m?.[i] ?? 0,
+          humidity: h.relative_humidity_2m?.[i] ?? cur.relative_humidity_2m,
+          uv: h.uv_index?.[i] ?? 0,
+          weatherCode: h.weather_code?.[i] ?? cur.weather_code,
+          isDay: Boolean(h.is_day?.[i] ?? cur.is_day)
+        });
+      }
+      const daily = d.time.map((dateStr, idx) => ({
+        date: dateStr,
+        weatherCode: d.weather_code[idx],
+        tempMaxC: d.temperature_2m_max[idx],
+        tempMinC: d.temperature_2m_min[idx],
+        precipProbMax: d.precipitation_probability_max?.[idx] ?? 0,
+        precipSumMm: d.precipitation_sum?.[idx] ?? 0,
+        windMaxKmh: d.wind_speed_10m_max?.[idx] ?? 0,
+        windGustKmh: d.wind_gusts_10m_max?.[idx] ?? 0,
+        uvMax: d.uv_index_max?.[idx] ?? 0,
+        sunrise: d.sunrise?.[idx] || "",
+        sunset: d.sunset?.[idx] || "",
+        humidityMean: hourly[Math.min(idx * 3, hourly.length - 1)]?.humidity ?? cur.relative_humidity_2m
+      }));
+      const visMeters = h.visibility?.[startIdx];
+      const visibilityKm = Number.isFinite(visMeters) ? Math.round(visMeters / 1e3 * 10) / 10 : 10;
+      return {
+        city: { ...city, timezone: resolvedTz },
+        source: "live",
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        current: {
+          time: cur.time,
+          tempC: cur.temperature_2m,
+          feelsLikeC: cur.apparent_temperature,
+          humidity: cur.relative_humidity_2m,
+          windKmh: cur.wind_speed_10m,
+          windGustKmh: cur.wind_gusts_10m ?? cur.wind_speed_10m,
+          windDir: cur.wind_direction_10m,
+          pressureHpa: cur.pressure_msl,
+          precipMm: cur.precipitation ?? 0,
+          visibilityKm,
+          weatherCode: cur.weather_code,
+          isDay: Boolean(cur.is_day),
+          uv: hourly[0]?.uv ?? 0
+        },
+        hourly,
+        daily,
+        airQuality: {
+          aqi: airData?.current?.us_aqi ?? 38,
+          pm25: Math.round((airData?.current?.pm2_5 ?? 12) * 10) / 10,
+          pm10: Math.round((airData?.current?.pm10 ?? 22) * 10) / 10,
+          o3: Math.round(airData?.current?.ozone ?? 52),
+          no2: Math.round(airData?.current?.nitrogen_dioxide ?? 16)
+        }
+      };
+    } catch {
+      return buildFallbackWeather(city);
+    }
+  }
+  async function resolveCoordsToCity(lat, lon) {
+    let nearest = PRESET_CITIES[0];
+    let bestDist = Infinity;
+    for (const c of PRESET_CITIES) {
+      const dist = Math.hypot(c.lat - lat, c.lon - lon);
+      if (dist < bestDist) {
+        bestDist = dist;
+        nearest = c;
+      }
+    }
+    return {
+      id: `geo-${lat.toFixed(2)}-${lon.toFixed(2)}`,
+      name: bestDist < 1.2 ? nearest.name : "Sizning joylashuvingiz",
+      country: bestDist < 1.2 ? nearest.country : `${lat.toFixed(2)}\xB0, ${lon.toFixed(2)}\xB0`,
+      region: "",
+      lat,
+      lon,
+      timezone: "auto"
+    };
+  }
+  async function fetchBatchCitySummaries(cities) {
+    const resultMap = /* @__PURE__ */ new Map();
+    if (!cities.length) return resultMap;
+    const lats = cities.map((c) => Number(c.lat).toFixed(4)).join(",");
+    const lons = cities.map((c) => Number(c.lon).toFixed(4)).join(",");
+    const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto`;
+    const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&current=us_aqi&timezone=auto`;
+    try {
+      const [forecastList, airList] = await Promise.all([
+        fetchJsonWithTimeout(forecastUrl, 6e3),
+        fetchJsonWithTimeout(airUrl, 5500).catch(() => [])
+      ]);
+      const fArr = Array.isArray(forecastList) ? forecastList : [forecastList];
+      const aArr = Array.isArray(airList) ? airList : [airList];
+      cities.forEach((city, idx) => {
+        const fd = fArr[idx];
+        const ad = aArr[idx];
+        if (!fd || !fd.current) {
+          resultMap.set(city.id, buildFallbackWeather(city));
+          return;
+        }
+        const cur = fd.current;
+        resultMap.set(city.id, {
+          city: { ...city, timezone: fd.timezone || city.timezone || "Asia/Tashkent" },
+          source: "live",
+          updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+          current: {
+            time: cur.time,
+            tempC: cur.temperature_2m,
+            feelsLikeC: cur.apparent_temperature ?? cur.temperature_2m,
+            humidity: cur.relative_humidity_2m,
+            windKmh: cur.wind_speed_10m,
+            windGustKmh: cur.wind_speed_10m,
+            windDir: cur.wind_direction_10m,
+            pressureHpa: cur.pressure_msl,
+            precipMm: cur.precipitation ?? 0,
+            visibilityKm: 10,
+            weatherCode: cur.weather_code,
+            isDay: Boolean(cur.is_day),
+            uv: 0
+          },
+          hourly: [],
+          daily: [
+            {
+              date: fd.daily?.time?.[0] || "",
+              tempMaxC: fd.daily?.temperature_2m_max?.[0] ?? cur.temperature_2m,
+              tempMinC: fd.daily?.temperature_2m_min?.[0] ?? cur.temperature_2m,
+              precipProbMax: fd.daily?.precipitation_probability_max?.[0] ?? 0
+            }
+          ],
+          airQuality: {
+            aqi: ad?.current?.us_aqi ?? 38,
+            pm25: 0,
+            pm10: 0,
+            o3: 0,
+            no2: 0
+          }
+        });
+      });
+      return resultMap;
+    } catch {
+      cities.forEach((city) => {
+        resultMap.set(city.id, buildFallbackWeather(city));
+      });
+      return resultMap;
+    }
+  }
+
+  // js/weather-utils.js
+  var UZ_DAYS_SHORT = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"];
+  var UZ_DAYS_LONG = [
+    "Yakshanba",
+    "Dushanba",
+    "Seshanba",
+    "Chorshanba",
+    "Payshanba",
+    "Juma",
+    "Shanba"
+  ];
+  var UZ_MONTHS_SHORT = [
+    "yan",
+    "fev",
+    "mar",
+    "apr",
+    "may",
+    "iyn",
+    "iyl",
+    "avg",
+    "sen",
+    "okt",
+    "noy",
+    "dek"
+  ];
+  function convertTemp(celsius, unit = "c") {
+    const num = Number(celsius);
+    if (!Number.isFinite(num)) return 0;
+    return unit === "f" ? Math.round(num * 9 / 5 + 32) : Math.round(num);
+  }
+  function formatTemp(celsius, unit = "c") {
+    return `${convertTemp(celsius, unit)}\xB0`;
+  }
+  function convertWind(kmh, unit = "kmh") {
+    const num = Number(kmh);
+    if (!Number.isFinite(num)) return 0;
+    if (unit === "ms") return Math.round(num / 3.6 * 10) / 10;
+    if (unit === "mph") return Math.round(num * 0.621371);
+    return Math.round(num);
+  }
+  function formatWind(kmh, unit = "kmh") {
+    const val = convertWind(kmh, unit);
+    const label = unit === "ms" ? "m/s" : unit === "mph" ? "mph" : "km/h";
+    return `${val} ${label}`;
+  }
+  function convertPressure(hpa, unit = "hpa") {
+    const num = Number(hpa);
+    if (!Number.isFinite(num)) return 0;
+    if (unit === "mmhg") return Math.round(num * 0.750062);
+    return Math.round(num);
+  }
+  function formatPressure(hpa, unit = "hpa") {
+    const val = convertPressure(hpa, unit);
+    return unit === "mmhg" ? `${val} mmHg` : `${val} hPa`;
+  }
+  function windDirectionLabel(degrees) {
+    const deg = ((Number(degrees) || 0) % 360 + 360) % 360;
+    const dirs = [
+      { short: "Sh", full: "Shimol" },
+      { short: "Sh-Shq", full: "Shimoli-sharq" },
+      { short: "Shq", full: "Sharq" },
+      { short: "J-Shq", full: "Janubi-sharq" },
+      { short: "J", full: "Janub" },
+      { short: "J-G\u2018", full: "Janubi-g\u2018arb" },
+      { short: "G\u2018", full: "G\u2018arb" },
+      { short: "Sh-G\u2018", full: "Shimoli-g\u2018arb" }
+    ];
+    const idx = Math.round(deg / 45) % 8;
+    return { ...dirs[idx], degrees: Math.round(deg) };
+  }
+  function getWmoInfo(code, isDay = true) {
+    const c = Number(code);
+    if (c === 0) {
+      return {
+        label: isDay ? "Ochiq quyoshli" : "Ochiq musaffo tun",
+        icon: isDay ? "clear-day" : "clear-night",
+        theme: isDay ? "clear" : "night"
+      };
+    }
+    if (c === 1) {
+      return {
+        label: isDay ? "Asosan ochiq" : "Tiniq osmon",
+        icon: isDay ? "clear-day" : "clear-night",
+        theme: isDay ? "clear" : "night"
+      };
+    }
+    if (c === 2) {
+      return {
+        label: "Qisman bulutli",
+        icon: isDay ? "partly-cloudy-day" : "partly-cloudy-night",
+        theme: isDay ? "cloudy" : "night"
+      };
+    }
+    if (c === 3) {
+      return {
+        label: "Bulutli",
+        icon: "cloudy",
+        theme: isDay ? "cloudy" : "night"
+      };
+    }
+    if (c === 45 || c === 48) {
+      return {
+        label: "Tuman",
+        icon: "fog",
+        theme: "fog"
+      };
+    }
+    if (c >= 51 && c <= 57) {
+      return {
+        label: "Mayda yomg\u2018ir",
+        icon: "rain",
+        theme: "rain"
+      };
+    }
+    if (c >= 61 && c <= 63) {
+      return {
+        label: "Yomg\u2018ir",
+        icon: "rain",
+        theme: "rain"
+      };
+    }
+    if (c === 65 || c === 66 || c === 67) {
+      return {
+        label: "Kuchli yomg\u2018ir",
+        icon: "heavy-rain",
+        theme: "rain"
+      };
+    }
+    if (c >= 71 && c <= 77) {
+      return {
+        label: "Qor yog\u2018ishi",
+        icon: "snow",
+        theme: "snow"
+      };
+    }
+    if (c >= 80 && c <= 82) {
+      return {
+        label: "Jala yomg\u2018ir",
+        icon: c === 82 ? "heavy-rain" : "rain",
+        theme: "rain"
+      };
+    }
+    if (c === 85 || c === 86) {
+      return {
+        label: "Qor bo\u2018roni",
+        icon: "snow",
+        theme: "snow"
+      };
+    }
+    if (c >= 95 && c <= 99) {
+      return {
+        label: "Momaqaldiroq",
+        icon: "storm",
+        theme: "storm"
+      };
+    }
+    return {
+      label: "O\u2018zgaruvchan havo",
+      icon: isDay ? "partly-cloudy-day" : "partly-cloudy-night",
+      theme: isDay ? "cloudy" : "night"
+    };
+  }
+  function classifyAqi(aqi) {
+    const val = Math.max(0, Math.round(Number(aqi) || 0));
+    if (val <= 50) {
+      return {
+        value: val,
+        label: "Yaxshi",
+        level: "good",
+        color: "#16A34A",
+        description: "Havo toza va ochiq havoda sayr hamda sport uchun qulay."
+      };
+    }
+    if (val <= 100) {
+      return {
+        value: val,
+        label: "O\u2018rtacha",
+        level: "moderate",
+        color: "#CA8A04",
+        description: "Ko\u2018pchilik uchun xavfsiz; juda sezgir insonlar uzoq faoliyatni cheklashi mumkin."
+      };
+    }
+    if (val <= 150) {
+      return {
+        value: val,
+        label: "Sezgir guruhlar uchun xavfli",
+        level: "sensitive",
+        color: "#EA580C",
+        description: "Nafas yo\u2018llari sezgir insonlar, bolalar va keksalar tashqarida kamroq bo\u2018lgani ma\u2019qul."
+      };
+    }
+    return {
+      value: val,
+      label: "Zararli",
+      level: "unhealthy",
+      color: "#DC2626",
+      description: "Ochiq havoda jismoniy faollikni kamaytiring va derazalarni yopiq tuting."
+    };
+  }
+  function classifyUv(uv) {
+    const val = Math.max(0, Math.round((Number(uv) || 0) * 10) / 10);
+    if (val < 3) return { value: val, label: "Past", color: "#16A34A" };
+    if (val < 6) return { value: val, label: "O\u2018rtacha", color: "#CA8A04" };
+    if (val < 8) return { value: val, label: "Yuqori", color: "#EA580C" };
+    if (val < 11) return { value: val, label: "Juda yuqori", color: "#DC2626" };
+    return { value: val, label: "Ekstremal", color: "#9333EA" };
+  }
+  function calculateDewPoint(tempC, humidityPct) {
+    const t = Number(tempC);
+    const rh = Math.min(100, Math.max(1, Number(humidityPct) || 50));
+    const a = 17.27;
+    const b = 237.7;
+    const alpha = a * t / (b + t) + Math.log(rh / 100);
+    return Math.round(b * alpha / (a - alpha));
+  }
+  function formatDayLength(sunriseIso, sunsetIso) {
+    const parseMins = (val) => {
+      if (!val) return null;
+      const match = String(val).match(/(\d{2}):(\d{2})/);
+      if (!match) return null;
+      return Number(match[1]) * 60 + Number(match[2]);
+    };
+    const start = parseMins(sunriseIso);
+    const end = parseMins(sunsetIso);
+    if (start === null || end === null || end <= start) return "-- soat";
+    const diff = end - start;
+    const hrs = Math.floor(diff / 60);
+    const mins = diff % 60;
+    return `${hrs} soat ${mins} daq`;
+  }
+  function calculateSunProgress(nowIso, sunriseIso, sunsetIso) {
+    const toMins = (val) => {
+      const match = String(val || "").match(/(\d{2}):(\d{2})/);
+      if (!match) return null;
+      return Number(match[1]) * 60 + Number(match[2]);
+    };
+    const now = toMins(nowIso);
+    const rise = toMins(sunriseIso);
+    const set = toMins(sunsetIso);
+    if (now === null || rise === null || set === null || set <= rise) return 0.5;
+    if (now <= rise) return 0;
+    if (now >= set) return 1;
+    return (now - rise) / (set - rise);
+  }
+  function getMoonPhaseName(date = /* @__PURE__ */ new Date()) {
+    const synodic = 29.53058867;
+    const knownNewMoon = Date.UTC(2e3, 0, 6, 18, 14, 0);
+    const diffDays = (date.getTime() - knownNewMoon) / 864e5;
+    const phase = (diffDays % synodic + synodic) % synodic;
+    if (phase < 1.84) return "Yangi oy";
+    if (phase < 5.53) return "O\u2018suvchi hilol";
+    if (phase < 9.22) return "Birinchi chorak";
+    if (phase < 12.91) return "O\u2018suvchi qavariq";
+    if (phase < 16.61) return "To\u2018lin oy";
+    if (phase < 20.3) return "Kamayuvchi qavariq";
+    if (phase < 23.99) return "So\u2018nggi chorak";
+    if (phase < 27.68) return "Kamayuvchi hilol";
+    return "Yangi oy";
+  }
+  function formatUzDay(isoDate, index = 0) {
+    if (index === 0) return { short: "Bugun", full: "Bugun" };
+    if (index === 1) return { short: "Ertaga", full: "Ertaga" };
+    const parts = String(isoDate).split("-").map(Number);
+    if (parts.length !== 3) return { short: isoDate, full: isoDate };
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    const dayIdx = d.getUTCDay();
+    return {
+      short: UZ_DAYS_SHORT[dayIdx],
+      full: UZ_DAYS_LONG[dayIdx],
+      dateLabel: `${parts[2]} ${UZ_MONTHS_SHORT[parts[1] - 1]}`
+    };
+  }
+  function extractHourMinute(iso) {
+    const match = String(iso || "").match(/(\d{2}:\d{2})/);
+    return match ? match[1] : "--:--";
+  }
+  function formatUzCityDateTime(date = /* @__PURE__ */ new Date(), timezone = "Asia/Tashkent") {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: timezone,
+        weekday: "short",
+        month: "numeric",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(date);
+      const get = (t) => parts.find((p) => p.type === t)?.value;
+      const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayName = UZ_DAYS_LONG[weekdayMap[get("weekday")] ?? 0];
+      const monthNum = Math.max(1, Math.min(12, Number(get("month")) || 1));
+      const dayNum = Number(get("day")) || 1;
+      let hour = get("hour") || "00";
+      if (hour === "24") hour = "00";
+      const minute = get("minute") || "00";
+      return `${dayName}, ${dayNum} ${UZ_MONTHS_SHORT[monthNum - 1]} \xB7 ${hour}:${minute}`;
+    } catch {
+      return `${UZ_DAYS_LONG[date.getDay()]}, ${date.getDate()} ${UZ_MONTHS_SHORT[date.getMonth()]} \xB7 ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+    }
+  }
+  function generateWeatherTips(weather) {
+    const tips = [];
+    const temp = Number(weather.tempC) || 0;
+    const precipProb = Number(weather.precipProbMax) || 0;
+    const wind = Number(weather.windKmh) || 0;
+    const uvMax = Number(weather.uvMax) || 0;
+    const humidity = Number(weather.humidity) || 50;
+    const aqi = Number(weather.aqi) || 0;
+    const code = Number(weather.weatherCode) || 0;
+    if (temp <= 2) {
+      tips.push({
+        category: "Kiyinish",
+        title: "Issiq qishki kiyim kiying",
+        detail: "Harorat past. Qalin kurtka, sharf va qo\u2018lqop olish tavsiya etiladi."
+      });
+    } else if (temp <= 12) {
+      tips.push({
+        category: "Kiyinish",
+        title: "Salqin havo uchun qatlamli kiyim",
+        detail: "Yengil kurtka yoki sviter kiying \u2014 kechga borib havo yanada salqinlashadi."
+      });
+    } else if (temp <= 23) {
+      tips.push({
+        category: "Kiyinish",
+        title: "Yengil va qulay kiyim",
+        detail: "Kun sayr uchun juda qulay. Kechqurun uchun yupqa ustki kiyim olib oling."
+      });
+    } else if (temp <= 31) {
+      tips.push({
+        category: "Kiyinish",
+        title: "Yozgi paxtali kiyim tanlang",
+        detail: "Ochiq rangli, havo o\u2018tkazuvchi kiyim kiying va ko\u2018proq suv iching."
+      });
+    } else {
+      tips.push({
+        category: "Kiyinish",
+        title: "Juda issiq \u2014 soyada bo\u2018lishga harakat qiling",
+        detail: "Bosh kiyim taqing, tushlik payti quyosh ostida uzoq qolmang."
+      });
+    }
+    if (precipProb >= 45 || code >= 51 && code <= 86 || code >= 95) {
+      tips.push({
+        category: "Yog\u2018ingarchilik",
+        title: code >= 71 && code <= 86 ? "Sirpanchiq yo\u2018llarga ehtiyot bo\u2018ling" : "Soyabon olib chiqing",
+        detail: `Yog\u2018ingarchilik ehtimoli ${Math.round(precipProb)}%. Suv o\u2018tkazmaydigan oyoq kiyim ma\u2019qul.`
+      });
+    } else {
+      tips.push({
+        category: "Yog\u2018ingarchilik",
+        title: "Yog\u2018ingarchilik ehtimoli past",
+        detail: `Bugun yog\u2018in ehtimoli atigi ${Math.round(precipProb)}%. Ochiq havodagi rejalaringiz uchun qulay.`
+      });
+    }
+    if (uvMax >= 6) {
+      tips.push({
+        category: "Quyosh nuri",
+        title: "UV indeksi yuqori \u2014 himoya zarur",
+        detail: `Maksimal UV ${uvMax.toFixed(1)}. Quyosh ko\u2018zoynagi va SPF 30+ kremidan foydalaning.`
+      });
+    } else if (uvMax >= 3) {
+      tips.push({
+        category: "Quyosh nuri",
+        title: "O\u2018rtacha ultrabinafsha nurlanish",
+        detail: `Maksimal UV ${uvMax.toFixed(1)}. Tush payti uzoq yurishda bosh kiyim foydali.`
+      });
+    } else {
+      tips.push({
+        category: "Quyosh nuri",
+        title: "UV nurlanishi past darajada",
+        detail: `Maksimal UV ${uvMax.toFixed(1)}. Kunduzgi sayr va tashqi ishlar uchun xavfsiz.`
+      });
+    }
+    if (wind >= 30) {
+      tips.push({
+        category: "Shamol",
+        title: "Kuchli shamol kuzatilmoqda",
+        detail: `Tezlik ${Math.round(wind)} km/h. Yengil buyumlarni mahkamlang va haydovchilikda hushyor bo\u2018ling.`
+      });
+    } else if (aqi > 100) {
+      tips.push({
+        category: "Havo sifati",
+        title: "Havo sifatiga e\u2019tibor bering",
+        detail: `AQI ko\u2018rsatkichi ${Math.round(aqi)}. Faol sportni yopiq zalga ko\u2018chirgan ma\u2019qul.`
+      });
+    } else if (humidity >= 80) {
+      tips.push({
+        category: "Namlik",
+        title: "Havo namligi yuqori",
+        detail: `Namlik ${Math.round(humidity)}%. Ko\u2018rinish masofasi pasayishi va salqinlik kuchliroq sezilishi mumkin.`
+      });
+    } else if (aqi <= 50 && precipProb < 40 && temp >= 8 && temp <= 29) {
+      tips.push({
+        category: "Sport va sayr",
+        title: "Ochiq havoda mashg\u2018ulot uchun zo\u2018r kun",
+        detail: "Havo sifati yaxshi, shamol sokin. Yugurish yoki velosayr uchun ideal sharoit."
+      });
+    } else {
+      const aqiInfo = classifyAqi(aqi);
+      tips.push({
+        category: "Havo va sayr",
+        title: `Havo sifati: ${aqiInfo.label}`,
+        detail: `AQI ${aqiInfo.value}, shamol ${Math.round(wind)} km/h. Qisqa sayr va shamollatish uchun ma\u2019qul.`
+      });
+    }
+    return tips.slice(0, 4);
+  }
+
+  // js/icons.js
+  function getWeatherIconSvg(iconKey, size = 48) {
+    const s = Number(size) || 48;
+    const attrs = `width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"`;
+    switch (iconKey) {
+      case "clear-day":
+        return `<svg ${attrs}>
+        <circle cx="32" cy="32" r="13" fill="#FBBF24" stroke="#F59E0B" stroke-width="2"/>
+        <g stroke="#F59E0B" stroke-width="3" stroke-linecap="round">
+          <line x1="32" y1="8" x2="32" y2="14"/>
+          <line x1="32" y1="50" x2="32" y2="56"/>
+          <line x1="8" y1="32" x2="14" y2="32"/>
+          <line x1="50" y1="32" x2="56" y2="32"/>
+          <line x1="15" y1="15" x2="19.5" y2="19.5"/>
+          <line x1="44.5" y1="44.5" x2="49" y2="49"/>
+          <line x1="49" y1="15" x2="44.5" y2="19.5"/>
+          <line x1="19.5" y1="44.5" x2="15" y2="49"/>
+        </g>
+      </svg>`;
+      case "clear-night":
+        return `<svg ${attrs}>
+        <path d="M40.5 14a18 18 0 1 0 11 26.8A14.5 14.5 0 0 1 40.5 14Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="48" cy="18" r="2" fill="#FDE68A"/>
+        <circle cx="54" cy="28" r="1.5" fill="#FDE68A"/>
+      </svg>`;
+      case "partly-cloudy-day":
+        return `<svg ${attrs}>
+        <circle cx="24" cy="23" r="10" fill="#FBBF24"/>
+        <g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round">
+          <line x1="24" y1="6" x2="24" y2="10"/>
+          <line x1="8" y1="23" x2="11" y2="23"/>
+          <line x1="12.5" y1="11.5" x2="15" y2="14"/>
+          <line x1="35.5" y1="11.5" x2="33" y2="14"/>
+        </g>
+        <path d="M21 47h24a9 9 0 0 0 1.4-17.9A12.5 12.5 0 0 0 22.8 26a8.5 8.5 0 0 0-1.8 21Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+      case "partly-cloudy-night":
+        return `<svg ${attrs}>
+        <path d="M27 13a11 11 0 1 0 7.5 16.5A9 9 0 0 1 27 13Z" fill="#E2E8F0"/>
+        <path d="M22 48h23a8.5 8.5 0 0 0 1.2-16.9A11.5 11.5 0 0 0 24.4 29 8 8 0 0 0 22 48Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+      case "cloudy":
+        return `<svg ${attrs}>
+        <path d="M18 46h28a9 9 0 0 0 1.5-17.8A13 13 0 0 0 22 25.5 10 10 0 0 0 18 46Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 40h18a7 7 0 0 0 1.2-13.8A9.5 9.5 0 0 0 16 25a7.5 7.5 0 0 0-2 15Z" fill="#E2E8F0" opacity="0.85"/>
+      </svg>`;
+      case "fog":
+        return `<svg ${attrs}>
+        <path d="M17 35h30a8 8 0 0 0 1.2-15.9 11 11 0 0 0-21.3-2.5A7.5 7.5 0 0 0 17 35Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+        <g stroke="#94A3B8" stroke-width="3" stroke-linecap="round">
+          <line x1="14" y1="43" x2="50" y2="43"/>
+          <line x1="20" y1="50" x2="44" y2="50"/>
+        </g>
+      </svg>`;
+      case "rain":
+        return `<svg ${attrs}>
+        <path d="M18 39h28a8.5 8.5 0 0 0 1.4-16.9A12 12 0 0 0 23.6 20 9 9 0 0 0 18 39Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+        <g stroke="#38BDF8" stroke-width="3" stroke-linecap="round">
+          <line x1="22" y1="44" x2="18" y2="52"/>
+          <line x1="33" y1="44" x2="29" y2="52"/>
+          <line x1="44" y1="44" x2="40" y2="52"/>
+        </g>
+      </svg>`;
+      case "heavy-rain":
+        return `<svg ${attrs}>
+        <path d="M17 37h30a8.5 8.5 0 0 0 1.3-16.9A12 12 0 0 0 24 18a9 9 0 0 0-7 19Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+        <g stroke="#0EA5E9" stroke-width="3" stroke-linecap="round">
+          <line x1="19" y1="42" x2="14" y2="53"/>
+          <line x1="29" y1="42" x2="24" y2="53"/>
+          <line x1="39" y1="42" x2="34" y2="53"/>
+          <line x1="48" y1="42" x2="43" y2="53"/>
+        </g>
+      </svg>`;
+      case "snow":
+        return `<svg ${attrs}>
+        <path d="M18 39h28a8.5 8.5 0 0 0 1.4-16.9A12 12 0 0 0 23.6 20 9 9 0 0 0 18 39Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+        <g fill="#7DD3FC" stroke="#0284C7" stroke-width="0.75">
+          <circle cx="22" cy="48" r="2.8"/>
+          <circle cx="32" cy="52" r="2.8"/>
+          <circle cx="42" cy="48" r="2.8"/>
+          <circle cx="27" cy="44" r="2"/>
+          <circle cx="37" cy="44" r="2"/>
+        </g>
+      </svg>`;
+      case "storm":
+        return `<svg ${attrs}>
+        <path d="M17 37h30a8.5 8.5 0 0 0 1.3-16.9A12 12 0 0 0 24 18a9 9 0 0 0-7 19Z" fill="#64748B" stroke="#334155" stroke-width="2"/>
+        <path d="M34 38 25 49h7l-2 9 11-12h-7l3-8Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>`;
+      default:
+        return `<svg ${attrs}>
+        <circle cx="32" cy="32" r="12" fill="#FBBF24"/>
+      </svg>`;
+    }
+  }
+
+  // js/charts.js
+  var METRIC_META = {
+    temp: { label: "Harorat", stroke: "#0284C7", darkStroke: "#38BDF8", fill: "rgba(2, 132, 199, 0.16)", unitSuffix: "\xB0" },
+    precip: { label: "Yog\u2018ingarchilik ehtimoli", stroke: "#0369A1", darkStroke: "#60A5FA", fill: "rgba(14, 165, 233, 0.2)", unitSuffix: "%" },
+    wind: { label: "Shamol tezligi", stroke: "#0D9488", darkStroke: "#2DD4BF", fill: "rgba(13, 148, 136, 0.18)", unitSuffix: "" },
+    uv: { label: "UV indeks", stroke: "#D97706", darkStroke: "#FBBF24", fill: "rgba(217, 119, 6, 0.18)", unitSuffix: "" }
+  };
+  var HourlyChart = class {
+    constructor(canvas, tooltipEl) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.tooltip = tooltipEl;
+      this.points = [];
+      this.hourly = [];
+      this.metric = "temp";
+      this.units = { temp: "c", wind: "kmh" };
+      this.hoverIndex = -1;
+      this.handleMove = this.handleMove.bind(this);
+      this.handleLeave = this.handleLeave.bind(this);
+      this.handleResize = this.handleResize.bind(this);
+      canvas.addEventListener("pointermove", this.handleMove);
+      canvas.addEventListener("pointerleave", this.handleLeave);
+      canvas.addEventListener("click", this.handleMove);
+      window.addEventListener("resize", this.handleResize);
+    }
+    update(hourly, metric, units) {
+      this.hourly = Array.isArray(hourly) ? hourly.slice(0, 24) : [];
+      this.metric = metric || "temp";
+      this.units = units || { temp: "c", wind: "kmh" };
+      this.render();
+    }
+    handleResize() {
+      this.render();
+    }
+    getValue(entry) {
+      if (this.metric === "temp") return convertTemp(entry.tempC, this.units.temp);
+      if (this.metric === "precip") return Math.round(entry.precipProb || 0);
+      if (this.metric === "wind") return convertWind(entry.windKmh || 0, this.units.wind);
+      return Math.round((entry.uv || 0) * 10) / 10;
+    }
+    formatValue(val) {
+      if (this.metric === "temp") return `${val}\xB0${this.units.temp.toUpperCase()}`;
+      if (this.metric === "precip") return `${val}%`;
+      if (this.metric === "wind") {
+        const u = this.units.wind === "ms" ? "m/s" : this.units.wind === "mph" ? "mph" : "km/h";
+        return `${val} ${u}`;
+      }
+      return `UV ${val}`;
+    }
+    render() {
+      const rect = this.canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height || !this.hourly.length) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.canvas.width = Math.round(rect.width * dpr);
+      this.canvas.height = Math.round(rect.height * dpr);
+      const ctx = this.ctx;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width;
+      const h = rect.height;
+      const pad = { top: 24, right: 18, bottom: 32, left: 44 };
+      const plotW = Math.max(40, w - pad.left - pad.right);
+      const plotH = Math.max(40, h - pad.top - pad.bottom);
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const meta = METRIC_META[this.metric] || METRIC_META.temp;
+      const strokeColor = isDark ? meta.darkStroke : meta.stroke;
+      const gridColor = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)";
+      const textColor = isDark ? "#94A3B8" : "#64748B";
+      const vals = this.hourly.map((e) => this.getValue(e));
+      let minVal = Math.min(...vals);
+      let maxVal = Math.max(...vals);
+      if (this.metric === "precip") {
+        minVal = 0;
+        maxVal = Math.max(40, Math.ceil(maxVal / 20) * 20);
+      } else if (this.metric === "uv") {
+        minVal = 0;
+        maxVal = Math.max(6, Math.ceil(maxVal + 1));
+      } else {
+        const span = Math.max(4, maxVal - minVal);
+        minVal = Math.floor(minVal - span * 0.18);
+        maxVal = Math.ceil(maxVal + span * 0.18);
+      }
+      const range = Math.max(1, maxVal - minVal);
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const ratio = i / ticks;
+        const y = pad.top + plotH - ratio * plotH;
+        const tickVal = Math.round(minVal + ratio * range);
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        const label = this.metric === "temp" ? `${tickVal}\xB0` : this.metric === "precip" ? `${tickVal}%` : `${tickVal}`;
+        ctx.fillText(label, pad.left - 10, y);
+      }
+      const stepX = this.hourly.length > 1 ? plotW / (this.hourly.length - 1) : 0;
+      this.points = this.hourly.map((entry, idx) => {
+        const val = vals[idx];
+        const x = pad.left + idx * stepX;
+        const y = pad.top + plotH - (val - minVal) / range * plotH;
+        return { x, y, val, entry };
+      });
+      const buildCurvePath = () => {
+        ctx.beginPath();
+        ctx.moveTo(this.points[0].x, this.points[0].y);
+        for (let i = 1; i < this.points.length; i++) {
+          const prev = this.points[i - 1];
+          const curr = this.points[i];
+          const midX = (prev.x + curr.x) / 2;
+          const midY = (prev.y + curr.y) / 2;
+          ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+        }
+        const last = this.points[this.points.length - 1];
+        ctx.lineTo(last.x, last.y);
+      };
+      if (this.metric === "precip") {
+        const barW = Math.max(6, Math.min(18, stepX * 0.52));
+        ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.28)" : "rgba(2, 132, 199, 0.2)";
+        this.points.forEach((pt) => {
+          const barH = Math.max(2, pad.top + plotH - pt.y);
+          ctx.beginPath();
+          ctx.roundRect(pt.x - barW / 2, pt.y, barW, barH, [4, 4, 0, 0]);
+          ctx.fill();
+        });
+      } else {
+        const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+        grad.addColorStop(0, meta.fill);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        buildCurvePath();
+        ctx.lineTo(this.points[this.points.length - 1].x, pad.top + plotH);
+        ctx.lineTo(this.points[0].x, pad.top + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      buildCurvePath();
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+      const labelEvery = w < 520 ? 6 : 3;
+      ctx.fillStyle = textColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      this.points.forEach((pt, idx) => {
+        if (idx % labelEvery === 0 || idx === this.points.length - 1) {
+          ctx.fillText(idx === 0 ? "Hozir" : pt.entry.hourLabel, pt.x, pad.top + plotH + 10);
+        }
+      });
+      if (this.hoverIndex >= 0 && this.points[this.hoverIndex]) {
+        const pt = this.points[this.hoverIndex];
+        ctx.strokeStyle = isDark ? "rgba(241, 245, 249, 0.25)" : "rgba(15, 23, 42, 0.2)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pad.top);
+        ctx.lineTo(pt.x, pad.top + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = isDark ? "#0F172A" : "#FFFFFF";
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    handleMove(evt) {
+      if (!this.points.length) return;
+      const rect = this.canvas.getBoundingClientRect();
+      const x = evt.clientX - rect.left;
+      let closest = 0;
+      let minDist = Infinity;
+      this.points.forEach((pt2, idx) => {
+        const d = Math.abs(pt2.x - x);
+        if (d < minDist) {
+          minDist = d;
+          closest = idx;
+        }
+      });
+      this.hoverIndex = closest;
+      this.render();
+      const pt = this.points[closest];
+      const timeText = closest === 0 ? "Hozir" : pt.entry.hourLabel;
+      this.tooltip.innerHTML = `<strong>${timeText}</strong> \xB7 ${this.formatValue(pt.val)}`;
+      const clampedX = Math.max(58, Math.min(rect.width - 58, pt.x));
+      const clampedY = Math.max(40, pt.y);
+      this.tooltip.style.left = `${clampedX}px`;
+      this.tooltip.style.top = `${clampedY}px`;
+      this.tooltip.hidden = false;
+    }
+    handleLeave() {
+      this.hoverIndex = -1;
+      this.tooltip.hidden = true;
+      this.render();
+    }
+  };
+  function renderSunArc(svgEl, progress, sunriseIso, sunsetIso) {
+    const p = Math.max(0, Math.min(1, Number(progress) || 0));
+    const cx = 160;
+    const cy = 122;
+    const r = 104;
+    const angle = Math.PI - p * Math.PI;
+    const sunX = cx + r * Math.cos(angle);
+    const sunY = cy - r * Math.sin(angle);
+    const isDay = p > 0 && p < 1;
+    const startX = cx - r;
+    const endX = cx + r;
+    svgEl.innerHTML = `
+    <defs>
+      <linearGradient id="sunArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35" />
+        <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#EA580C" stop-opacity="0.45" />
+      </linearGradient>
+    </defs>
+    <!-- Horizon line -->
+    <line x1="20" y1="${cy}" x2="300" y2="${cy}" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" />
+    <!-- Background arc -->
+    <path d="M ${startX} ${cy} A ${r} ${r} 0 0 1 ${endX} ${cy}" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="3" stroke-dasharray="5 5" />
+    <!-- Active elapsed arc -->
+    ${p > 0 ? `<path d="M ${startX} ${cy} A ${r} ${r} 0 0 1 ${sunX.toFixed(1)} ${sunY.toFixed(1)}" fill="none" stroke="url(#sunArcGrad)" stroke-width="3.5" stroke-linecap="round" />` : ""}
+    <!-- Sun indicator -->
+    ${isDay ? `<circle cx="${sunX.toFixed(1)}" cy="${sunY.toFixed(1)}" r="11" fill="#FBBF24" fill-opacity="0.28" />
+           <circle cx="${sunX.toFixed(1)}" cy="${sunY.toFixed(1)}" r="6.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2" />` : `<circle cx="${sunX.toFixed(1)}" cy="${sunY.toFixed(1)}" r="6" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5" />`}
+    <!-- Sunrise / Sunset ticks -->
+    <circle cx="${startX}" cy="${cy}" r="3.5" fill="#F59E0B" />
+    <circle cx="${endX}" cy="${cy}" r="3.5" fill="#EA580C" />
+    <text x="${startX}" y="${cy + 18}" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="JetBrains Mono, monospace">${extractHourMinute(sunriseIso)}</text>
+    <text x="${endX}" y="${cy + 18}" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="JetBrains Mono, monospace">${extractHourMinute(sunsetIso)}</text>
+  `;
+  }
+  function renderWindCompass(svgEl, degrees, windLabelText) {
+    const dir = windDirectionLabel(degrees);
+    svgEl.innerHTML = `
+    <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+    <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 4" />
+    <!-- Cardinal Labels -->
+    <text x="100" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Sh</text>
+    <text x="100" y="174" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">J</text>
+    <text x="169" y="104" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Shq</text>
+    <text x="31" y="104" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">G\u2018</text>
+    <!-- Rotating Needle -->
+    <g transform="rotate(${dir.degrees} 100 100)">
+      <polygon points="100,42 106,100 100,92 94,100" fill="#0284C7" />
+      <polygon points="100,158 105,100 100,108 95,100" fill="currentColor" fill-opacity="0.28" />
+    </g>
+    <!-- Center hub -->
+    <circle cx="100" cy="100" r="24" fill="var(--bg-surface)" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.5" />
+    <text x="100" y="99" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${dir.degrees}\xB0</text>
+    <text x="100" y="113" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="9.5" font-family="DM Sans, sans-serif">${windLabelText}</text>
+  `;
+  }
+  var SkyEffects = class {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.theme = "clear";
+      this.particles = [];
+      this.rafId = null;
+      this.reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      this.handleResize = this.handleResize.bind(this);
+      this.tick = this.tick.bind(this);
+      window.addEventListener("resize", this.handleResize);
+    }
+    setTheme(theme) {
+      this.theme = theme || "clear";
+      this.handleResize();
+      this.seedParticles();
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      this.drawStaticOrLoop();
+    }
+    handleResize() {
+      const rect = this.canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.width = rect.width;
+      this.height = rect.height;
+      this.canvas.width = Math.round(rect.width * dpr);
+      this.canvas.height = Math.round(rect.height * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    seedParticles() {
+      const w = this.width || 900;
+      const h = this.height || 320;
+      this.particles = [];
+      if (this.theme === "rain" || this.theme === "storm") {
+        const count = 48;
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            len: 10 + Math.random() * 14,
+            speed: 5 + Math.random() * 5,
+            opacity: 0.16 + Math.random() * 0.25
+          });
+        }
+      } else if (this.theme === "snow") {
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.5 + Math.random() * 2.8,
+            vy: 0.6 + Math.random() * 1.1,
+            vx: (Math.random() - 0.5) * 0.6,
+            opacity: 0.35 + Math.random() * 0.45
+          });
+        }
+      } else if (this.theme === "night") {
+        const count = 34;
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h * 0.72,
+            r: 0.9 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          this.particles.push({
+            x: i / 3 * w,
+            y: h * (0.2 + i % 2 * 0.3),
+            r: 110 + i * 35,
+            vx: 0.12 + i * 0.04
+          });
+        }
+      }
+    }
+    drawFrame(t) {
+      const ctx = this.ctx;
+      const w = this.width || 900;
+      const h = this.height || 320;
+      ctx.clearRect(0, 0, w, h);
+      if (this.theme === "clear") {
+        const sunGrad = ctx.createRadialGradient(w * 0.86, h * 0.18, 12, w * 0.86, h * 0.18, 260);
+        sunGrad.addColorStop(0, "rgba(253, 224, 71, 0.34)");
+        sunGrad.addColorStop(0.5, "rgba(253, 224, 71, 0.09)");
+        sunGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, w, h);
+      } else if (this.theme === "rain" || this.theme === "storm") {
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.38)";
+        ctx.lineWidth = 1.3;
+        this.particles.forEach((p) => {
+          ctx.globalAlpha = p.opacity;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 3, p.y + p.len);
+          ctx.stroke();
+          if (!this.reducedMotion) {
+            p.y += p.speed;
+            p.x -= p.speed * 0.18;
+            if (p.y > h) {
+              p.y = -p.len;
+              p.x = Math.random() * (w + 40);
+            }
+          }
+        });
+        ctx.globalAlpha = 1;
+      } else if (this.theme === "snow") {
+        ctx.fillStyle = "#FFFFFF";
+        this.particles.forEach((p) => {
+          ctx.globalAlpha = p.opacity;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (!this.reducedMotion) {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(t * 1e-3 + p.r) * 0.25;
+            if (p.y > h + 6) {
+              p.y = -6;
+              p.x = Math.random() * w;
+            }
+          }
+        });
+        ctx.globalAlpha = 1;
+      } else if (this.theme === "night") {
+        this.particles.forEach((p) => {
+          const twinkle = this.reducedMotion ? 0.65 : 0.35 + 0.5 * Math.sin(t * 2e-3 + p.phase);
+          ctx.fillStyle = `rgba(248, 250, 252, ${twinkle.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        this.particles.forEach((p) => {
+          const g = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r);
+          g.addColorStop(0, "rgba(255, 255, 255, 0.12)");
+          g.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (!this.reducedMotion) {
+            p.x += p.vx;
+            if (p.x - p.r > w) p.x = -p.r;
+          }
+        });
+      }
+    }
+    tick(t) {
+      this.drawFrame(t);
+      this.rafId = requestAnimationFrame(this.tick);
+    }
+    drawStaticOrLoop() {
+      this.drawFrame(0);
+      if (!this.reducedMotion) {
+        this.rafId = requestAnimationFrame(this.tick);
+      }
+    }
+  };
+
+  // js/features.js
+  var UZ_MAP_CITIES = [
+    { id: "nukus", name: "Nukus", lat: 42.4619, lon: 59.6166 },
+    { id: "xiva", name: "Xiva", lat: 41.3775, lon: 60.3639 },
+    { id: "buxoro", name: "Buxoro", lat: 39.7747, lon: 64.4286 },
+    { id: "navoiy", name: "Navoiy", lat: 40.1039, lon: 65.3688 },
+    { id: "samarqand", name: "Samarqand", lat: 39.6542, lon: 66.9597 },
+    { id: "qarshi", name: "Qarshi", lat: 38.8606, lon: 65.7891 },
+    { id: "termiz", name: "Termiz", lat: 37.2242, lon: 67.2783 },
+    { id: "jizzax", name: "Jizzax", lat: 40.1158, lon: 67.8422 },
+    { id: "toshkent", name: "Toshkent", lat: 41.2995, lon: 69.2401 },
+    { id: "namangan", name: "Namangan", lat: 40.9983, lon: 71.6726 },
+    { id: "andijon", name: "Andijon", lat: 40.7821, lon: 72.3442 },
+    { id: "fargona", name: "Farg\u2018ona", lat: 40.3864, lon: 71.7864 }
+  ];
+  var ACTIVITIES = [
+    { id: "running", label: "Yugurish" },
+    { id: "cycling", label: "Velosayr" },
+    { id: "walking", label: "Sayr" },
+    { id: "driving", label: "Avtomobil" },
+    { id: "laundry", label: "Kir quritish" },
+    { id: "photo", label: "Suratga olish" }
+  ];
+  function computeWeatherAlerts(weather) {
+    if (!weather || !weather.current) return [];
+    const alerts = [];
+    const cur = weather.current;
+    const today = weather.daily?.[0] || {};
+    const aqi = Number(weather.airQuality?.aqi) || 0;
+    const minT = Number(today.tempMinC ?? cur.tempC);
+    const maxT = Number(today.tempMaxC ?? cur.tempC);
+    const wind = Math.max(Number(cur.windKmh) || 0, Number(today.windGustKmh) || 0);
+    const precipProb = Number(today.precipProbMax) || 0;
+    const uvMax = Number(today.uvMax) || 0;
+    if (cur.weatherCode >= 95) {
+      alerts.push({
+        severity: "high",
+        label: "Momaqaldiroq xavfi",
+        text: "Chaqmoq va kuchli shamol ehtimoli bor. Ochiq maydonda va daraxt tagida turmang."
+      });
+    }
+    if (minT <= -3) {
+      alerts.push({
+        severity: "moderate",
+        label: "Sovuq harorat",
+        text: `Harorat ${Math.round(minT)}\xB0C gacha pasayadi. Yo\u2018llarda yaxmalak bo\u2018lishi mumkin, issiq kiyining.`
+      });
+    }
+    if (maxT >= 36) {
+      alerts.push({
+        severity: "high",
+        label: "Kuchli issiq",
+        text: `Harorat ${Math.round(maxT)}\xB0C gacha ko\u2018tariladi. Tush payti soyada bo\u2018ling va ko\u2018p suv iching.`
+      });
+    }
+    if (wind >= 38) {
+      alerts.push({
+        severity: "moderate",
+        label: "Kuchli shamol",
+        text: `Shamol tezligi ${Math.round(wind)} km/h gacha yetishi kutilmoqda. Hushyor bo\u2018ling.`
+      });
+    }
+    if (precipProb >= 70) {
+      alerts.push({
+        severity: "info",
+        label: "Yog\u2018ingarchilik ehtimoli yuqori",
+        text: `Bugun yog\u2018in ehtimoli ${Math.round(precipProb)}%. Soyabon yoki yomg\u2018irpo\u2018sh olish tavsiya etiladi.`
+      });
+    }
+    if (aqi >= 101) {
+      alerts.push({
+        severity: "high",
+        label: "Havo sifati pasaygan",
+        text: `AQI ${Math.round(aqi)} \u2014 sezgir guruhlar tashqarida uzoq qolmagani ma\u2019qul.`
+      });
+    }
+    if (uvMax >= 8) {
+      alerts.push({
+        severity: "moderate",
+        label: "Yuqori UV nurlanish",
+        text: `Maksimal UV ${uvMax.toFixed(1)}. SPF 30+ kremi va quyosh ko\u2018zoynagidan foydalaning.`
+      });
+    }
+    return alerts.slice(0, 3);
+  }
+  function scoreActivityHour(entry, activityId, aqi = 40) {
+    const t = Number(entry.tempC) || 0;
+    const rain = Number(entry.precipProb) || 0;
+    const wind = Number(entry.windKmh) || 0;
+    const hum = Number(entry.humidity) || 50;
+    const uv = Number(entry.uv) || 0;
+    const code = Number(entry.weatherCode) || 0;
+    const isStorm = code >= 95;
+    let score = 100;
+    let note = "Qulay sharoit";
+    if (activityId === "running") {
+      score -= Math.abs(t - 14) * 2.2;
+      score -= rain * 0.85;
+      score -= Math.max(0, wind - 12) * 1.6;
+      score -= Math.max(0, aqi - 60) * 0.5;
+      if (isStorm) score -= 45;
+      note = rain > 45 ? "Yomg\u2018ir xalaqit berishi mumkin" : t < 2 ? "Salqin \u2014 isinish mashqlarini unutmang" : wind > 24 ? "Shamol qarshiligi yuqori" : "Yugurish uchun muvozanatli ob-havo";
+    } else if (activityId === "cycling") {
+      score -= Math.abs(t - 19) * 2;
+      score -= rain * 0.95;
+      score -= Math.max(0, wind - 10) * 2.4;
+      if (isStorm) score -= 50;
+      note = wind > 22 ? "Kuchli shamol velosipedga ta\u2019sir qiladi" : rain > 35 ? "Sirpanchiq yo\u2018l ehtimoli" : "Yengil shamol va qulay harorat";
+    } else if (activityId === "walking") {
+      score -= Math.abs(t - 20) * 1.9;
+      score -= rain * 0.8;
+      score -= Math.max(0, wind - 18) * 1.5;
+      score -= Math.max(0, uv - 7) * 4;
+      note = rain > 40 ? "Soyabon bilan sayr ma\u2019qul" : t < 0 ? "Issiq kiyimda qisqa sayr" : "Tinch va yoqimli havo";
+    } else if (activityId === "driving") {
+      score -= rain * 0.5;
+      score -= Math.max(0, wind - 28) * 1.8;
+      if (code === 45 || code === 48) score -= 40;
+      if (code >= 71 && code <= 86) score -= 35;
+      if (isStorm) score -= 40;
+      note = code === 45 || code === 48 ? "Tuman \u2014 ko\u2018rinish pasaygan" : rain > 55 ? "Nam asfalt, masofani saqlang" : "Yo\u2018l sharoiti yaxshi";
+    } else if (activityId === "laundry") {
+      score -= rain * 1.25;
+      score -= Math.max(0, hum - 45) * 0.9;
+      score += Math.min(18, Math.max(0, wind - 4) * 1.4);
+      score += Math.min(15, Math.max(0, t - 12) * 0.7);
+      if (!entry.isDay) score -= 18;
+      note = rain > 25 ? "Namlik va yomg\u2018ir xavfi bor" : hum < 50 && entry.isDay ? "Tez quriydi \u2014 quyoshli va quruq havo" : "O\u2018rtacha quritish sur\u2019ati";
+    } else {
+      const isGoldenCloud = code === 1 || code === 2;
+      score -= rain * 0.9;
+      if (isGoldenCloud) score += 12;
+      if (code === 0) score += 6;
+      if (code === 3) score -= 16;
+      if (uv >= 2 && uv <= 5 && entry.isDay) score += 10;
+      if (!entry.isDay && code <= 1) score += 8;
+      note = isGoldenCloud ? "Chiroyli bulutlar va yumshoq yorug\u2018lik" : code === 0 ? "Tiniq osmon, keskin soyalar" : "Bulutli yoki yomg\u2018irli kadrlar";
+    }
+    return {
+      score: Math.max(0, Math.min(100, Math.round(score))),
+      note
+    };
+  }
+  function getBestActivityWindows(hourly, activityId, aqi = 40) {
+    if (!Array.isArray(hourly) || !hourly.length) return [];
+    const scored = hourly.slice(0, 24).map((entry, idx) => {
+      const { score, note } = scoreActivityHour(entry, activityId, aqi);
+      return {
+        idx,
+        hourLabel: idx === 0 ? "Hozir" : entry.hourLabel,
+        tempC: entry.tempC,
+        precipProb: entry.precipProb,
+        windKmh: entry.windKmh,
+        weatherCode: entry.weatherCode,
+        isDay: entry.isDay,
+        score,
+        note
+      };
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const picks = [];
+    for (const item of scored) {
+      if (picks.every((p) => Math.abs(p.idx - item.idx) >= 2)) {
+        picks.push(item);
+      }
+      if (picks.length === 3) break;
+    }
+    return picks;
+  }
+  function buildUzbekSummaryText(weather, prefs) {
+    if (!weather) return "";
+    const { city, current, daily, airQuality } = weather;
+    const info = getWmoInfo(current.weatherCode, current.isDay);
+    const today = daily?.[0] || { tempMaxC: current.tempC, tempMinC: current.tempC, precipProbMax: 0 };
+    const aqiInfo = classifyAqi(airQuality.aqi);
+    return [
+      `${city.name} ob-havosi (${city.country || ""}): ${info.label}.`,
+      `Harorat: ${formatTemp(current.tempC, prefs.tempUnit)}${prefs.tempUnit.toUpperCase()} (his qilinishi ${formatTemp(current.feelsLikeC, prefs.tempUnit)}).`,
+      `Kunlik: yuqori ${formatTemp(today.tempMaxC, prefs.tempUnit)}, past ${formatTemp(today.tempMinC, prefs.tempUnit)}.`,
+      `Namlik: ${Math.round(current.humidity)}%, Shamol: ${formatWind(current.windKmh, prefs.windUnit)}, Bosim: ${formatPressure(current.pressureHpa, prefs.pressureUnit)}.`,
+      `Yog\u2018ingarchilik ehtimoli: ${Math.round(today.precipProbMax || 0)}%.`,
+      `Havo sifati (AQI): ${aqiInfo.value} (${aqiInfo.label}).`
+    ].join(" ");
+  }
+  function sortCityComparisons(entries, key = "temp", desc = true) {
+    const copy = [...entries];
+    copy.sort((a, b) => {
+      let av = 0;
+      let bv = 0;
+      if (key === "name") {
+        return desc ? b.city.name.localeCompare(a.city.name, "uz") : a.city.name.localeCompare(b.city.name, "uz");
+      }
+      if (key === "temp") {
+        av = a.weather?.current.tempC ?? -999;
+        bv = b.weather?.current.tempC ?? -999;
+      } else if (key === "humidity") {
+        av = a.weather?.current.humidity ?? -1;
+        bv = b.weather?.current.humidity ?? -1;
+      } else if (key === "wind") {
+        av = a.weather?.current.windKmh ?? -1;
+        bv = b.weather?.current.windKmh ?? -1;
+      } else if (key === "aqi") {
+        av = a.weather?.airQuality.aqi ?? 9999;
+        bv = b.weather?.airQuality.aqi ?? 9999;
+      }
+      return desc ? bv - av : av - bv;
+    });
+    return copy;
+  }
+  function projectUzCoords(lat, lon) {
+    const minLon = 55.6;
+    const maxLon = 74.2;
+    const minLat = 36.4;
+    const maxLat = 45.4;
+    const x = 44 + (lon - minLon) / (maxLon - minLon) * 692;
+    const y = 348 - (lat - minLat) / (maxLat - minLat) * 308;
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  }
+  function getMapLayerStyle(weather, layer, tempUnit = "c") {
+    if (!weather) return { color: "#64748B", label: "--" };
+    if (layer === "temp") {
+      const t = weather.current.tempC;
+      const color = t <= 0 ? "#2563EB" : t <= 12 ? "#0284C7" : t <= 22 ? "#0D9488" : t <= 30 ? "#D97706" : "#DC2626";
+      return { color, label: formatTemp(t, tempUnit) };
+    }
+    if (layer === "wind") {
+      const w = weather.current.windKmh;
+      const color = w >= 25 ? "#DC2626" : w >= 15 ? "#D97706" : "#0D9488";
+      return { color, label: `${Math.round(w)} km/h` };
+    }
+    if (layer === "precip") {
+      const p = weather.daily?.[0]?.precipProbMax ?? weather.hourly?.[0]?.precipProb ?? 0;
+      const color = p >= 60 ? "#1D4ED8" : p >= 30 ? "#0284C7" : "#64748B";
+      return { color, label: `${Math.round(p)}%` };
+    }
+    const aqi = weather.airQuality?.aqi ?? 0;
+    const info = classifyAqi(aqi);
+    return { color: info.color, label: `${info.value}` };
+  }
+  var UZ_BORDER_COORDS = [
+    [45, 56],
+    [45, 58.6],
+    [44.2, 60],
+    [43.5, 61.8],
+    [42.9, 63],
+    [43.6, 65.2],
+    [43, 66.8],
+    [41.8, 67.8],
+    [41.9, 69],
+    [42.1, 70.6],
+    [41.4, 71.7],
+    [40.8, 73.1],
+    [40.1, 72.8],
+    [39.9, 71.3],
+    [40.2, 70.1],
+    [39.6, 69.2],
+    [39.3, 67.9],
+    [38.5, 67.8],
+    [37.2, 67.4],
+    [37.3, 66.5],
+    [38.2, 65.3],
+    [39.1, 63.6],
+    [40.2, 62.1],
+    [41.1, 61],
+    [41.5, 59.8],
+    [42.2, 57.5],
+    [43.1, 56]
+  ];
+  var NODE_LAYOUT_OVERRIDES = {
+    nukus: { dx: 0, dy: 0, lx: 0, ly: -19, anchor: "middle" },
+    xiva: { dx: 0, dy: 2, lx: 0, ly: 24, anchor: "middle" },
+    navoiy: { dx: 0, dy: -6, lx: 0, ly: -19, anchor: "middle" },
+    buxoro: { dx: -8, dy: 6, lx: -18, ly: 4, anchor: "end" },
+    samarqand: { dx: 2, dy: 10, lx: 0, ly: 25, anchor: "middle" },
+    qarshi: { dx: -16, dy: 8, lx: -18, ly: 5, anchor: "end" },
+    termiz: { dx: 4, dy: 12, lx: 18, ly: 5, anchor: "start" },
+    jizzax: { dx: 12, dy: -4, lx: 0, ly: -19, anchor: "middle" },
+    toshkent: { dx: -2, dy: -10, lx: 0, ly: -23, anchor: "middle" },
+    namangan: { dx: -12, dy: -16, lx: 0, ly: -20, anchor: "middle" },
+    andijon: { dx: 22, dy: 0, lx: 18, ly: 4, anchor: "start" },
+    fargona: { dx: -4, dy: 24, lx: 0, ly: 25, anchor: "middle" }
+  };
+  function renderUzbekistanMap(svgEl, { layer, cityWeatherMap, activeCityId, tempUnit, onSelectCity }) {
+    const polyPoints = UZ_BORDER_COORDS.map(([lat, lon]) => {
+      const p = projectUzCoords(lat, lon);
+      return `${p.x},${p.y}`;
+    }).join(" ");
+    const gridLines = [];
+    for (let gx = 100; gx <= 680; gx += 116) {
+      gridLines.push(`<line x1="${gx}" y1="24" x2="${gx}" y2="366" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="3 5" />`);
+    }
+    for (let gy = 68; gy <= 340; gy += 66) {
+      gridLines.push(`<line x1="28" y1="${gy}" x2="752" y2="${gy}" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="3 5" />`);
+    }
+    const nodesHtml = UZ_MAP_CITIES.map((city) => {
+      const base = projectUzCoords(city.lat, city.lon);
+      const ov = NODE_LAYOUT_OVERRIDES[city.id] || { dx: 0, dy: 0, lx: 0, ly: 25, anchor: "middle" };
+      const x = base.x + ov.dx;
+      const y = base.y + ov.dy;
+      const w = cityWeatherMap.get(city.id);
+      const style = getMapLayerStyle(w, layer, tempUnit);
+      const isActive = city.id === activeCityId;
+      const r = isActive ? 15 : 12;
+      return `
+      <g class="map-node${isActive ? " is-active" : ""}" data-map-city="${city.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})" tabindex="0" role="button" aria-label="${city.name}: ${style.label}. Ochish uchun bosing">
+        ${isActive ? `<circle r="${r + 7}" fill="${style.color}" fill-opacity="0.22" />` : ""}
+        <circle r="${r}" fill="${style.color}" stroke="var(--bg-surface)" stroke-width="${isActive ? 3 : 2}" />
+        <text y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="${layer === "wind" ? 7.5 : 9}" font-weight="700" font-family="JetBrains Mono, monospace">${layer === "wind" ? style.label.replace(" km/h", "") : style.label}</text>
+        <text x="${ov.lx}" y="${ov.ly}" text-anchor="${ov.anchor}" fill="currentColor" font-size="${isActive ? 12 : 10.5}" font-weight="${isActive ? 700 : 600}" font-family="Plus Jakarta Sans, sans-serif">${city.name}</text>
+      </g>
+    `;
+    }).join("");
+    svgEl.innerHTML = `
+    <g aria-hidden="true">${gridLines.join("")}</g>
+    <polygon points="${polyPoints}" class="uz-map-outline" stroke-linejoin="round" />
+    ${nodesHtml}
+  `;
+    svgEl.querySelectorAll("[data-map-city]").forEach((node) => {
+      const id = node.getAttribute("data-map-city");
+      const fire = () => onSelectCity && onSelectCity(id);
+      node.addEventListener("click", fire);
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fire();
+        }
+      });
+    });
+  }
+
+  // js/app.js
+  var STORAGE_KEY = "havo_app_state_v1";
+  var DEFAULT_PREFS = {
+    theme: "light",
+    tempUnit: "c",
+    windUnit: "kmh",
+    pressureUnit: "hpa",
+    chartMetric: "temp"
+  };
+  var QUICK_CITY_IDS = ["toshkent", "samarqand", "buxoro", "andijon", "xiva", "london"];
+  var state = {
+    prefs: { ...DEFAULT_PREFS },
+    activeCity: {
+      id: PRESET_CITIES[0].id,
+      name: PRESET_CITIES[0].name,
+      country: PRESET_CITIES[0].country,
+      region: PRESET_CITIES[0].region,
+      lat: PRESET_CITIES[0].lat,
+      lon: PRESET_CITIES[0].lon,
+      timezone: PRESET_CITIES[0].timezone
+    },
+    weather: null,
+    savedCities: [],
+    savedWeatherMap: /* @__PURE__ */ new Map(),
+    recentCities: [],
+    activeActivity: "running",
+    mapLayer: "temp",
+    savedView: "cards",
+    tableSortKey: "temp",
+    tableSortDesc: true,
+    expandedDayIdx: 0,
+    sortSavedDesc: false,
+    searchResults: [],
+    highlightedIdx: -1,
+    clockTimer: null,
+    searchTimer: null
+  };
+  var hourlyChart = null;
+  var skyEffects = null;
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        state.savedCities = DEFAULT_SAVED_IDS.map(
+          (id) => PRESET_CITIES.find((c) => c.id === id)
+        ).filter(Boolean).map(({ id, name, country, region, lat, lon, timezone }) => ({
+          id,
+          name,
+          country,
+          region,
+          lat,
+          lon,
+          timezone
+        }));
+        return;
+      }
+      const parsed = JSON.parse(raw);
+      if (parsed.prefs) {
+        state.prefs = { ...DEFAULT_PREFS, ...parsed.prefs };
+      }
+      if (parsed.activeCity && parsed.activeCity.name) {
+        state.activeCity = parsed.activeCity;
+      }
+      if (Array.isArray(parsed.savedCities)) {
+        state.savedCities = parsed.savedCities;
+      }
+      if (Array.isArray(parsed.recentCities)) {
+        state.recentCities = parsed.recentCities.slice(0, 5);
+      }
+    } catch {
+      state.savedCities = [state.activeCity];
+    }
+  }
+  function persistState() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          prefs: state.prefs,
+          activeCity: state.activeCity,
+          savedCities: state.savedCities,
+          recentCities: state.recentCities.slice(0, 5)
+        })
+      );
+    } catch {
+    }
+  }
+  var $ = (id) => document.getElementById(id);
+  function showBanner(text) {
+    const banner = $("status-banner");
+    const textEl = $("status-banner-text");
+    textEl.textContent = text;
+    banner.hidden = false;
+  }
+  function hideBanner() {
+    $("status-banner").hidden = true;
+  }
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.prefs.theme);
+    const toggleBtn = $("theme-toggle");
+    if (toggleBtn) {
+      const isDark = state.prefs.theme === "dark";
+      toggleBtn.setAttribute(
+        "aria-label",
+        isDark ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish"
+      );
+    }
+    if (hourlyChart && state.weather) {
+      hourlyChart.render();
+    }
+  }
+  function syncUnitButtons() {
+    document.querySelectorAll("[data-temp-unit]").forEach((btn) => {
+      const active = btn.dataset.tempUnit === state.prefs.tempUnit;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-wind-unit]").forEach((btn) => {
+      const active = btn.dataset.windUnit === state.prefs.windUnit;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-pressure-unit]").forEach((btn) => {
+      const active = btn.dataset.pressureUnit === state.prefs.pressureUnit;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-chart-metric]").forEach((btn) => {
+      const active = btn.dataset.chartMetric === state.prefs.chartMetric;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-map-layer]").forEach((btn) => {
+      const active = btn.dataset.mapLayer === state.mapLayer;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-saved-view]").forEach((btn) => {
+      const active = btn.dataset.savedView === state.savedView;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+  function formatCityClock(timezone) {
+    return formatUzCityDateTime(/* @__PURE__ */ new Date(), timezone);
+  }
+  function startLocalClock() {
+    if (state.clockTimer) clearInterval(state.clockTimer);
+    const update = () => {
+      if (!state.weather) return;
+      const { city } = state.weather;
+      const region = city.country || city.region || "";
+      const clock = formatCityClock(city.timezone);
+      $("city-meta").textContent = region ? `${region} \xB7 ${clock}` : clock;
+    };
+    update();
+    state.clockTimer = setInterval(update, 3e4);
+  }
+  function isCitySaved(cityId) {
+    return state.savedCities.some((c) => c.id === cityId);
+  }
+  function renderQuickCityBar() {
+    const bar = $("quick-city-bar");
+    bar.innerHTML = "";
+    QUICK_CITY_IDS.forEach((id) => {
+      const city = PRESET_CITIES.find((c) => c.id === id);
+      if (!city) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `quick-city-btn${state.activeCity.id === city.id ? " active" : ""}`;
+      btn.textContent = city.name;
+      btn.addEventListener("click", () => selectCity(city));
+      bar.appendChild(btn);
+    });
+  }
+  function renderHero() {
+    const w = state.weather;
+    if (!w) return;
+    const { city, current, daily, source, updatedAt } = w;
+    const info = getWmoInfo(current.weatherCode, current.isDay);
+    const today = daily[0] || { tempMaxC: current.tempC, tempMinC: current.tempC };
+    const heroCard = $("hero-card");
+    heroCard.setAttribute("data-weather-theme", info.theme);
+    if (skyEffects) skyEffects.setTheme(info.theme);
+    $("city-name").textContent = city.name;
+    startLocalClock();
+    const saved = isCitySaved(city.id);
+    const saveBtn = $("save-city-btn");
+    saveBtn.classList.toggle("saved", saved);
+    saveBtn.setAttribute("aria-pressed", String(saved));
+    $("save-city-label").textContent = saved ? "Saqlangan" : "Saqlash";
+    $("current-icon").innerHTML = getWeatherIconSvg(info.icon, 84);
+    $("current-temp").textContent = formatTemp(current.tempC, state.prefs.tempUnit);
+    $("current-condition").textContent = info.label;
+    $("current-feels").innerHTML = `<span class="nowrap">His qilinishi ${formatTemp(current.feelsLikeC, state.prefs.tempUnit)}</span> \xB7 <span class="nowrap">Yuqori ${formatTemp(today.tempMaxC, state.prefs.tempUnit)}</span> \xB7 <span class="nowrap">Past ${formatTemp(today.tempMinC, state.prefs.tempUnit)}</span>`;
+    $("stat-humidity").textContent = `${Math.round(current.humidity)}%`;
+    $("stat-wind").textContent = formatWind(current.windKmh, state.prefs.windUnit);
+    $("stat-precip").textContent = `${(Number(current.precipMm) || 0).toFixed(1)} mm`;
+    $("stat-pressure").textContent = formatPressure(current.pressureHpa, state.prefs.pressureUnit);
+    const updTime = new Date(updatedAt).toLocaleTimeString("uz-UZ", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    $("data-source-note").textContent = source === "live" ? `Jonli ma'lumot (Open-Meteo) \xB7 Yangilandi ${updTime}` : `Oflayn zaxira stansiya ma'lumotlari \xB7 ${updTime}`;
+    renderQuickCityBar();
+  }
+  function renderHourly() {
+    const w = state.weather;
+    if (!w) return;
+    if (hourlyChart) {
+      hourlyChart.update(w.hourly, state.prefs.chartMetric, {
+        temp: state.prefs.tempUnit,
+        wind: state.prefs.windUnit
+      });
+    }
+    const strip = $("hourly-strip");
+    strip.innerHTML = "";
+    w.hourly.forEach((h, idx) => {
+      const info = getWmoInfo(h.weatherCode, h.isDay);
+      const el = document.createElement("div");
+      el.className = `hour-item${idx === 0 ? " is-now" : ""}`;
+      let subText = `${Math.round(h.precipProb || 0)}% yog\u2018in`;
+      if (state.prefs.chartMetric === "wind") {
+        subText = formatWind(h.windKmh, state.prefs.windUnit);
+      } else if (state.prefs.chartMetric === "uv") {
+        subText = `UV ${(h.uv || 0).toFixed(1)}`;
+      }
+      el.innerHTML = `
+      <span class="hour-time">${idx === 0 ? "Hozir" : h.hourLabel}</span>
+      <span class="hour-icon">${getWeatherIconSvg(info.icon, 34)}</span>
+      <span class="hour-temp tabular-nums">${formatTemp(h.tempC, state.prefs.tempUnit)}</span>
+      <span class="hour-sub tabular-nums">${subText}</span>
+    `;
+      strip.appendChild(el);
+    });
+  }
+  function renderDaily() {
+    const w = state.weather;
+    if (!w) return;
+    const list = $("daily-list");
+    list.innerHTML = "";
+    const globalMin = Math.min(...w.daily.map((d) => d.tempMinC));
+    const globalMax = Math.max(...w.daily.map((d) => d.tempMaxC));
+    const globalSpan = Math.max(1, globalMax - globalMin);
+    w.daily.forEach((day, idx) => {
+      const dayMeta = formatUzDay(day.date, idx);
+      const info = getWmoInfo(day.weatherCode, true);
+      const leftPct = (day.tempMinC - globalMin) / globalSpan * 100;
+      const widthPct = Math.max(8, (day.tempMaxC - day.tempMinC) / globalSpan * 100);
+      const isExpanded = state.expandedDayIdx === idx;
+      const detailId = `daily-detail-${idx}`;
+      const wrap = document.createElement("div");
+      wrap.className = "daily-row-wrap";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "daily-row";
+      btn.setAttribute("aria-expanded", String(isExpanded));
+      btn.setAttribute("aria-controls", detailId);
+      btn.innerHTML = `
+      <span>
+        <span class="daily-day-name">${dayMeta.full}</span>
+        ${dayMeta.dateLabel ? `<span class="daily-date">${dayMeta.dateLabel}</span>` : ""}
+      </span>
+      <span class="daily-icon">${getWeatherIconSvg(info.icon, 34)}</span>
+      <span class="daily-precip${day.precipProbMax < 15 ? " is-dry" : ""} tabular-nums">${Math.round(day.precipProbMax)}%</span>
+      <span class="temp-bar-track" aria-hidden="true">
+        <span class="temp-bar-fill" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%;"></span>
+      </span>
+      <span class="daily-temps tabular-nums">
+        <span class="daily-min">${formatTemp(day.tempMinC, state.prefs.tempUnit)}</span>
+        <span class="daily-max">${formatTemp(day.tempMaxC, state.prefs.tempUnit)}</span>
+      </span>
+      <span class="daily-chevron" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </span>
+    `;
+      const detail = document.createElement("dl");
+      detail.id = detailId;
+      detail.className = "daily-detail";
+      detail.hidden = !isExpanded;
+      const uvInfo = classifyUv(day.uvMax);
+      detail.innerHTML = `
+      <div class="daily-detail-item">
+        <dt>Yog\u2018ingarchilik</dt>
+        <dd class="tabular-nums">${(day.precipSumMm || 0).toFixed(1)} mm</dd>
+      </div>
+      <div class="daily-detail-item">
+        <dt>Maksimal shamol</dt>
+        <dd class="tabular-nums">${formatWind(day.windMaxKmh, state.prefs.windUnit)}</dd>
+      </div>
+      <div class="daily-detail-item">
+        <dt>UV cho\u2018qqisi</dt>
+        <dd class="tabular-nums">${uvInfo.value} \xB7 ${uvInfo.label}</dd>
+      </div>
+      <div class="daily-detail-item">
+        <dt>Quyosh</dt>
+        <dd class="tabular-nums">${extractHourMinute(day.sunrise)} \u2013 ${extractHourMinute(day.sunset)}</dd>
+      </div>
+    `;
+      btn.addEventListener("click", () => {
+        state.expandedDayIdx = state.expandedDayIdx === idx ? -1 : idx;
+        renderDaily();
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(detail);
+      list.appendChild(wrap);
+    });
+  }
+  function renderTips() {
+    const w = state.weather;
+    if (!w) return;
+    const today = w.daily[0] || {};
+    const tips = generateWeatherTips({
+      tempC: w.current.tempC,
+      precipProbMax: today.precipProbMax ?? w.hourly[0]?.precipProb ?? 0,
+      windKmh: w.current.windKmh,
+      uvMax: today.uvMax ?? w.current.uv ?? 0,
+      humidity: w.current.humidity,
+      aqi: w.airQuality.aqi,
+      weatherCode: w.current.weatherCode
+    });
+    const list = $("tips-list");
+    list.innerHTML = "";
+    tips.forEach((tip) => {
+      const item = document.createElement("div");
+      item.className = "tip-item";
+      item.innerHTML = `
+      <p class="tip-kicker">${tip.category}</p>
+      <h3 class="tip-title">${tip.title}</h3>
+      <p class="tip-detail">${tip.detail}</p>
+    `;
+      list.appendChild(item);
+    });
+  }
+  function renderAtmosphere() {
+    const w = state.weather;
+    if (!w) return;
+    const { current, daily, airQuality } = w;
+    const today = daily[0] || {};
+    const aqiInfo = classifyAqi(airQuality.aqi);
+    $("aqi-value").textContent = String(aqiInfo.value);
+    const labelEl = $("aqi-label-text");
+    labelEl.textContent = aqiInfo.label;
+    labelEl.style.color = aqiInfo.color;
+    $("aqi-desc").textContent = aqiInfo.description;
+    const markerPct = Math.min(98, Math.max(2, aqiInfo.value / 200 * 100));
+    $("aqi-marker").style.left = `${markerPct}%`;
+    $("aqi-pm25").textContent = `${airQuality.pm25} \xB5g/m\xB3`;
+    $("aqi-pm10").textContent = `${airQuality.pm10} \xB5g/m\xB3`;
+    $("aqi-o3").textContent = `${airQuality.o3} \xB5g/m\xB3`;
+    $("aqi-no2").textContent = `${airQuality.no2} \xB5g/m\xB3`;
+    const sunrise = today.sunrise || "";
+    const sunset = today.sunset || "";
+    const sunProgress = calculateSunProgress(current.time, sunrise, sunset);
+    renderSunArc($("sun-arc-svg"), sunProgress, sunrise, sunset);
+    $("day-length").textContent = formatDayLength(sunrise, sunset);
+    $("sunrise-time").textContent = extractHourMinute(sunrise);
+    $("sunset-time").textContent = extractHourMinute(sunset);
+    $("moon-phase").textContent = getMoonPhaseName(/* @__PURE__ */ new Date());
+    const uvInfo = classifyUv(today.uvMax ?? current.uv);
+    $("uv-max-value").textContent = `${uvInfo.value} (${uvInfo.label})`;
+    const dir = windDirectionLabel(current.windDir);
+    $("wind-dir-label").textContent = dir.full;
+    renderWindCompass($("wind-compass-svg"), current.windDir, dir.short);
+    $("compass-wind-speed").textContent = formatWind(current.windKmh, state.prefs.windUnit);
+    $("compass-wind-gust").textContent = formatWind(current.windGustKmh, state.prefs.windUnit);
+    const dewC = calculateDewPoint(current.tempC, current.humidity);
+    $("dew-point").textContent = formatTemp(dewC, state.prefs.tempUnit);
+    $("visibility-val").textContent = `${(current.visibilityKm ?? 10).toFixed(1)} km`;
+  }
+  function renderAlerts() {
+    const strip = $("alerts-strip");
+    const alerts = computeWeatherAlerts(state.weather);
+    if (!alerts.length) {
+      strip.hidden = true;
+      strip.innerHTML = "";
+      return;
+    }
+    strip.hidden = false;
+    strip.innerHTML = alerts.map(
+      (a) => `
+      <div class="alert-card severity-${a.severity}" role="note">
+        <p class="alert-label">${escapeHtml(a.label)}</p>
+        <p class="alert-text">${escapeHtml(a.text)}</p>
+      </div>`
+    ).join("");
+  }
+  function renderActivityPlanner() {
+    const tabsWrap = $("activity-tabs");
+    if (!tabsWrap.childElementCount) {
+      ACTIVITIES.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.className = `seg-btn${state.activeActivity === act.id ? " active" : ""}`;
+        btn.dataset.activityId = act.id;
+        btn.textContent = act.label;
+        btn.setAttribute("aria-selected", String(state.activeActivity === act.id));
+        btn.addEventListener("click", () => {
+          state.activeActivity = act.id;
+          renderActivityPlanner();
+        });
+        tabsWrap.appendChild(btn);
+      });
+    } else {
+      tabsWrap.querySelectorAll("[data-activity-id]").forEach((btn) => {
+        const active = btn.dataset.activityId === state.activeActivity;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+    }
+    const results = $("activity-results");
+    if (!state.weather) return;
+    const windows = getBestActivityWindows(
+      state.weather.hourly,
+      state.activeActivity,
+      state.weather.airQuality?.aqi ?? 40
+    );
+    results.innerHTML = windows.map(
+      (w, idx) => `
+      <article class="activity-window-card${idx === 0 ? " is-best" : ""}">
+        <div class="activity-head">
+          <span class="activity-time tabular-nums">${w.hourLabel}</span>
+          <span class="activity-score tabular-nums">${w.score}/100</span>
+        </div>
+        <div class="activity-meter" aria-hidden="true">
+          <div class="activity-meter-fill" style="width:${w.score}%;"></div>
+        </div>
+        <p class="activity-metrics tabular-nums">${formatTemp(w.tempC, state.prefs.tempUnit)} \xB7 ${Math.round(w.precipProb)}% yog\u2018in \xB7 ${formatWind(w.windKmh, state.prefs.windUnit)}</p>
+        <p class="activity-note">${escapeHtml(w.note)}</p>
+      </article>`
+    ).join("");
+  }
+  function renderMap() {
+    const svg = $("uz-map-svg");
+    if (!svg) return;
+    renderUzbekistanMap(svg, {
+      layer: state.mapLayer,
+      cityWeatherMap: state.savedWeatherMap,
+      activeCityId: state.activeCity.id,
+      tempUnit: state.prefs.tempUnit,
+      onSelectCity: (cityId) => {
+        const target = PRESET_CITIES.find((c) => c.id === cityId);
+        if (target) {
+          selectCity(target);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    });
+    const legend = $("uz-map-legend");
+    if (state.mapLayer === "temp") {
+      legend.innerHTML = `
+      <span>Harorat shkalasi (${state.prefs.tempUnit.toUpperCase()})</span>
+      <span class="legend-items">
+        <span class="legend-swatch"><i class="legend-color" style="background:#2563EB"></i>Sovuq (\u22640\xB0)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#0284C7"></i>Salqin</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#0D9488"></i>Iliq</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#D97706"></i>Issiq</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#DC2626"></i>Juda issiq</span>
+      </span>`;
+    } else if (state.mapLayer === "wind") {
+      legend.innerHTML = `
+      <span>Shamol tezligi (km/h)</span>
+      <span class="legend-items">
+        <span class="legend-swatch"><i class="legend-color" style="background:#0D9488"></i>Sokin (&lt;15)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#D97706"></i>O\u2018rtacha (15\u201324)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#DC2626"></i>Kuchli (25+)</span>
+      </span>`;
+    } else if (state.mapLayer === "precip") {
+      legend.innerHTML = `
+      <span>Yog\u2018ingarchilik ehtimoli</span>
+      <span class="legend-items">
+        <span class="legend-swatch"><i class="legend-color" style="background:#64748B"></i>Past (&lt;30%)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#0284C7"></i>O\u2018rtacha (30\u201359%)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#1D4ED8"></i>Yuqori (60%+)</span>
+      </span>`;
+    } else {
+      legend.innerHTML = `
+      <span>Havo sifati (AQI)</span>
+      <span class="legend-items">
+        <span class="legend-swatch"><i class="legend-color" style="background:#16A34A"></i>Yaxshi (0\u201350)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#CA8A04"></i>O\u2018rtacha (51\u2013100)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#EA580C"></i>Sezgir (101\u2013150)</span>
+        <span class="legend-swatch"><i class="legend-color" style="background:#DC2626"></i>Zararli (150+)</span>
+      </span>`;
+    }
+  }
+  function renderSavedCities() {
+    const grid = $("saved-cities-grid");
+    const tableWrap = $("saved-cities-table-wrap");
+    const tbody = $("saved-cities-tbody");
+    const isTable = state.savedView === "table";
+    grid.hidden = isTable;
+    tableWrap.hidden = !isTable;
+    if (!state.savedCities.length) {
+      grid.hidden = false;
+      tableWrap.hidden = true;
+      grid.innerHTML = '<p class="saved-empty">Hali hech qanday shahar saqlanmagan. Yuqoridagi \u201CSaqlash\u201D tugmasi orqali shaharlarni qo\u2018shing.</p>';
+      return;
+    }
+    const enriched = state.savedCities.map((city) => ({
+      city,
+      weather: state.savedWeatherMap.get(city.id) || null
+    }));
+    let ordered = enriched;
+    if (isTable) {
+      ordered = sortCityComparisons(enriched, state.tableSortKey, state.tableSortDesc);
+    } else if (state.sortSavedDesc) {
+      ordered = sortCityComparisons(enriched, "temp", true);
+    }
+    if (isTable) {
+      document.querySelectorAll("[data-sort-col]").forEach((btn) => {
+        btn.classList.toggle("is-sorted", btn.dataset.sortCol === state.tableSortKey);
+      });
+      tbody.innerHTML = "";
+      ordered.forEach(({ city, weather: w }) => {
+        const tr = document.createElement("tr");
+        if (city.id === state.activeCity.id) tr.className = "is-active";
+        const info = w ? getWmoInfo(w.current.weatherCode, w.current.isDay) : null;
+        const aqi = w ? classifyAqi(w.airQuality.aqi) : null;
+        tr.innerHTML = `
+        <td><button type="button" class="table-city-btn" data-select-id="${city.id}">${escapeHtml(city.name)}</button> <span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(city.country || "")}</span></td>
+        <td class="num"><strong>${w ? formatTemp(w.current.tempC, state.prefs.tempUnit) : "--\xB0"}</strong></td>
+        <td>${info ? info.label : "Yuklanmoqda..."}</td>
+        <td class="num">${w ? `${Math.round(w.current.humidity)}%` : "--"}</td>
+        <td class="num">${w ? formatWind(w.current.windKmh, state.prefs.windUnit) : "--"}</td>
+        <td class="num" style="color:${aqi ? aqi.color : "inherit"};font-weight:600;">${aqi ? `${aqi.value}` : "--"}</td>
+        <td class="num"><button type="button" class="table-remove-btn" data-remove-id="${city.id}" aria-label="${escapeHtml(city.name)} shahrini o\u2018chirish">O\u2018chirish</button></td>
+      `;
+        tr.querySelector("[data-select-id]").addEventListener("click", () => {
+          selectCity(city);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        tr.querySelector("[data-remove-id]").addEventListener("click", () => removeSavedCity(city.id));
+        tbody.appendChild(tr);
+      });
+      return;
+    }
+    grid.innerHTML = "";
+    ordered.forEach(({ city, weather: w }) => {
+      const isActive = city.id === state.activeCity.id;
+      const card = document.createElement("article");
+      card.className = `saved-city-card${isActive ? " is-active" : ""}`;
+      const info = w ? getWmoInfo(w.current.weatherCode, w.current.isDay) : null;
+      const tempStr = w ? formatTemp(w.current.tempC, state.prefs.tempUnit) : "--\xB0";
+      const footStr = w ? `${info.label} \xB7 Namlik ${Math.round(w.current.humidity)}% \xB7 AQI ${w.airQuality.aqi}` : "Yuklanmoqda...";
+      card.innerHTML = `
+      <div class="saved-card-top">
+        <button type="button" class="saved-select-btn" data-select-id="${city.id}" aria-label="${city.name} ob-havosini ochish">
+          <span class="saved-city-name">${city.name}</span>
+          <span class="saved-city-country">${city.country || city.region || ""}</span>
+        </button>
+        <button type="button" class="saved-remove-btn" data-remove-id="${city.id}" aria-label="${city.name} shahrini o\u2018chirish" title="O\u2018chirish">\xD7</button>
+      </div>
+      <div class="saved-card-mid">
+        <span class="saved-temp tabular-nums">${tempStr}</span>
+        <span class="saved-icon">${info ? getWeatherIconSvg(info.icon, 44) : ""}</span>
+      </div>
+      <p class="saved-card-foot">${footStr}</p>
+    `;
+      card.querySelector("[data-select-id]").addEventListener("click", () => {
+        selectCity(city);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      card.querySelector("[data-remove-id]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        removeSavedCity(city.id);
+      });
+      grid.appendChild(card);
+    });
+  }
+  function renderAll() {
+    applyTheme();
+    syncUnitButtons();
+    renderAlerts();
+    renderHero();
+    renderHourly();
+    renderDaily();
+    renderTips();
+    renderAtmosphere();
+    renderActivityPlanner();
+    renderMap();
+    renderSavedCities();
+  }
+  async function selectCity(city) {
+    state.activeCity = {
+      id: city.id,
+      name: city.name,
+      country: city.country || "",
+      region: city.region || "",
+      lat: city.lat,
+      lon: city.lon,
+      timezone: city.timezone || "auto"
+    };
+    state.recentCities = [
+      state.activeCity,
+      ...state.recentCities.filter((c) => c.id !== state.activeCity.id)
+    ].slice(0, 5);
+    state.expandedDayIdx = 0;
+    persistState();
+    const refreshBtn = $("refresh-btn");
+    refreshBtn.classList.add("spinning");
+    try {
+      const data = await fetchCityWeather(state.activeCity);
+      state.weather = data;
+      state.savedWeatherMap.set(state.activeCity.id, data);
+      if (data.source === "fallback") {
+        showBanner("Tarmoq bilan aloqa cheklangan \u2014 oflayn zaxira stansiya ma\u2019lumotlari ko\u2018rsatilmoqda.");
+      } else {
+        hideBanner();
+      }
+      renderAll();
+    } finally {
+      refreshBtn.classList.remove("spinning");
+    }
+  }
+  async function hydrateSavedCitiesWeather() {
+    const mapCities = UZ_MAP_CITIES.map((mc) => PRESET_CITIES.find((c) => c.id === mc.id)).filter(Boolean);
+    const uniqueMap = /* @__PURE__ */ new Map();
+    [...state.savedCities, ...mapCities].forEach((c) => {
+      if (!state.savedWeatherMap.has(c.id)) {
+        uniqueMap.set(c.id, c);
+      }
+    });
+    const pending = Array.from(uniqueMap.values());
+    if (!pending.length) return;
+    const batchMap = await fetchBatchCitySummaries(pending);
+    batchMap.forEach((data, id) => {
+      if (!state.savedWeatherMap.has(id)) {
+        state.savedWeatherMap.set(id, data);
+      }
+    });
+    renderMap();
+    renderSavedCities();
+  }
+  function toggleSaveActiveCity() {
+    const city = state.activeCity;
+    if (isCitySaved(city.id)) {
+      removeSavedCity(city.id);
+    } else {
+      state.savedCities.unshift({ ...city });
+      if (state.weather) {
+        state.savedWeatherMap.set(city.id, state.weather);
+      }
+      persistState();
+      renderHero();
+      renderSavedCities();
+    }
+  }
+  function removeSavedCity(cityId) {
+    state.savedCities = state.savedCities.filter((c) => c.id !== cityId);
+    persistState();
+    renderHero();
+    renderSavedCities();
+  }
+  function renderSearchDropdown(results, query) {
+    const dropdown = $("search-results");
+    const input = $("city-search");
+    state.searchResults = results;
+    state.highlightedIdx = -1;
+    if (!results.length) {
+      dropdown.innerHTML = `<li class="search-empty">\u201C${escapeHtml(query)}\u201D bo\u2018yicha shahar topilmadi</li>`;
+      dropdown.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      return;
+    }
+    dropdown.innerHTML = "";
+    if (!query.trim() && state.recentCities.length) {
+      const hdr = document.createElement("li");
+      hdr.className = "search-section-label";
+      hdr.textContent = "So\u2018nggi ko\u2018rilganlar";
+      dropdown.appendChild(hdr);
+    }
+    results.forEach((city, idx) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", "false");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-item";
+      btn.dataset.idx = String(idx);
+      const meta = [city.region, city.country].filter(Boolean).join(", ");
+      btn.innerHTML = `
+      <span>
+        <span class="search-item-name">${escapeHtml(city.name)}</span><br />
+        <span class="search-item-meta">${escapeHtml(meta)}</span>
+      </span>
+      <span class="search-item-coords">${Number(city.lat).toFixed(2)}\xB0, ${Number(city.lon).toFixed(2)}\xB0</span>
+    `;
+      btn.addEventListener("click", () => {
+        closeSearch();
+        selectCity(city);
+      });
+      li.appendChild(btn);
+      dropdown.appendChild(li);
+    });
+    dropdown.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function closeSearch() {
+    const dropdown = $("search-results");
+    const input = $("city-search");
+    dropdown.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    state.highlightedIdx = -1;
+  }
+  function updateSearchHighlight() {
+    const items = document.querySelectorAll("#search-results .search-item");
+    items.forEach((el, idx) => {
+      const active = idx === state.highlightedIdx;
+      el.classList.toggle("highlighted", active);
+      el.closest("li")?.setAttribute("aria-selected", String(active));
+    });
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function bindEvents() {
+    const searchInput = $("city-search");
+    const clearBtn = $("search-clear");
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value;
+      clearBtn.hidden = !q.length;
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(async () => {
+        const results = await searchCities(q);
+        renderSearchDropdown(results, q);
+      }, 180);
+    });
+    searchInput.addEventListener("focus", async () => {
+      if (!searchInput.value.trim()) {
+        const results = await searchCities("");
+        renderSearchDropdown(results, "");
+      }
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      const dropdown = $("search-results");
+      if (dropdown.hidden && e.key !== "ArrowDown") return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        state.highlightedIdx = Math.min(state.searchResults.length - 1, state.highlightedIdx + 1);
+        updateSearchHighlight();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        state.highlightedIdx = Math.max(0, state.highlightedIdx - 1);
+        updateSearchHighlight();
+      } else if (e.key === "Enter") {
+        if (state.highlightedIdx >= 0 && state.searchResults[state.highlightedIdx]) {
+          e.preventDefault();
+          const picked = state.searchResults[state.highlightedIdx];
+          searchInput.value = "";
+          clearBtn.hidden = true;
+          closeSearch();
+          selectCity(picked);
+        } else if (state.searchResults[0]) {
+          e.preventDefault();
+          const picked = state.searchResults[0];
+          searchInput.value = "";
+          clearBtn.hidden = true;
+          closeSearch();
+          selectCity(picked);
+        }
+      } else if (e.key === "Escape") {
+        closeSearch();
+      }
+    });
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.hidden = true;
+      closeSearch();
+      searchInput.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) {
+        closeSearch();
+      }
+    });
+    $("geo-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showBanner("Brauzeringiz joylashuvni aniqlashni qo\u2018llab-quvvatlamaydi.");
+        return;
+      }
+      const geoBtn = $("geo-btn");
+      geoBtn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          geoBtn.disabled = false;
+          const city = await resolveCoordsToCity(pos.coords.latitude, pos.coords.longitude);
+          selectCity(city);
+        },
+        () => {
+          geoBtn.disabled = false;
+          showBanner("Joylashuvga ruxsat berilmadi. Shaharni qidiruv orqali tanlang.");
+        },
+        { timeout: 6e3 }
+      );
+    });
+    document.querySelectorAll("[data-temp-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.prefs.tempUnit = btn.dataset.tempUnit;
+        persistState();
+        renderAll();
+      });
+    });
+    document.querySelectorAll("[data-wind-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.prefs.windUnit = btn.dataset.windUnit;
+        persistState();
+        renderAll();
+      });
+    });
+    document.querySelectorAll("[data-pressure-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.prefs.pressureUnit = btn.dataset.pressureUnit;
+        persistState();
+        renderAll();
+      });
+    });
+    document.querySelectorAll("[data-chart-metric]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.prefs.chartMetric = btn.dataset.chartMetric;
+        persistState();
+        syncUnitButtons();
+        renderHourly();
+      });
+    });
+    $("theme-toggle").addEventListener("click", () => {
+      state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
+      persistState();
+      applyTheme();
+    });
+    $("refresh-btn").addEventListener("click", () => {
+      state.savedWeatherMap.delete(state.activeCity.id);
+      selectCity(state.activeCity);
+    });
+    $("save-city-btn").addEventListener("click", toggleSaveActiveCity);
+    $("copy-btn").addEventListener("click", async () => {
+      if (!state.weather) return;
+      const text = buildUzbekSummaryText(state.weather, state.prefs);
+      const label = $("copy-btn-label");
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = "Nusxalandi";
+        setTimeout(() => {
+          label.textContent = "Nusxalash";
+        }, 1800);
+      } catch {
+        showBanner(text);
+      }
+    });
+    $("export-btn").addEventListener("click", () => {
+      if (!state.weather) return;
+      const blob = new Blob([JSON.stringify(state.weather, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `havo-${state.activeCity.id}-prognoz.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+    $("speak-btn").addEventListener("click", () => {
+      const btn = $("speak-btn");
+      if (!("speechSynthesis" in window) || !state.weather) {
+        showBanner("Brauzeringiz ovozli o\u2018qib berishni qo\u2018llab-quvvatlamaydi.");
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.classList.remove("is-speaking");
+        return;
+      }
+      const text = buildUzbekSummaryText(state.weather, state.prefs);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "uz-UZ";
+      utter.onend = () => btn.classList.remove("is-speaking");
+      utter.onerror = () => btn.classList.remove("is-speaking");
+      btn.classList.add("is-speaking");
+      window.speechSynthesis.speak(utter);
+    });
+    document.querySelectorAll("[data-map-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mapLayer = btn.dataset.mapLayer;
+        syncUnitButtons();
+        renderMap();
+      });
+    });
+    document.querySelectorAll("[data-saved-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.savedView = btn.dataset.savedView;
+        syncUnitButtons();
+        renderSavedCities();
+      });
+    });
+    document.querySelectorAll("[data-sort-col]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const col = btn.dataset.sortCol;
+        if (state.tableSortKey === col) {
+          state.tableSortDesc = !state.tableSortDesc;
+        } else {
+          state.tableSortKey = col;
+          state.tableSortDesc = col !== "name" && col !== "aqi";
+        }
+        renderSavedCities();
+      });
+    });
+    $("compare-sort-btn").addEventListener("click", (e) => {
+      state.sortSavedDesc = !state.sortSavedDesc;
+      state.tableSortKey = "temp";
+      state.tableSortDesc = state.sortSavedDesc;
+      e.currentTarget.textContent = state.sortSavedDesc ? "Tartibni tiklash" : "Harorat bo\u2018yicha saralash";
+      renderSavedCities();
+    });
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "/") {
+        e.preventDefault();
+        $("city-search").focus();
+      } else if (e.key.toLowerCase() === "t") {
+        state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
+        persistState();
+        applyTheme();
+      } else if (e.key.toLowerCase() === "u") {
+        state.prefs.tempUnit = state.prefs.tempUnit === "c" ? "f" : "c";
+        persistState();
+        renderAll();
+      }
+    });
+    $("status-banner-close").addEventListener("click", hideBanner);
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  }
+  async function init() {
+    loadSavedState();
+    applyTheme();
+    syncUnitButtons();
+    hourlyChart = new HourlyChart($("hourly-chart"), $("chart-tooltip"));
+    skyEffects = new SkyEffects($("sky-canvas"));
+    bindEvents();
+    await selectCity(state.activeCity);
+    hydrateSavedCitiesWeather();
+  }
+  init();
+})();
+
+    </script>
+  </body>
+</html>
